@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "identity": {
+    "corpus_id": "toy-checkout",
+    "capture_id": "payment_failure-run-2",
+    "scenario_id": "payment_failure",
+    "failure_class": "payment_failure",
+    "role": "fault"
+  },
+  "workflow": {
+    "name": "checkout",
+    "symptom": "checkout_error"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "workload_digest": "2b671c0d5be7230a809fa2d191fa81750bb40d3b248b763a56314c56df2b12c8",
+    "fault_configuration_digest": "2b671c0d5be7230a809fa2d191fa81750bb40d3b248b763a56314c56df2b12c8",
+    "probe_version": "toy-checkout/1"
+  },
+  "ground_truth": {
+    "verified_by": "toy generator (constructed, not observed)",
+    "root_cause_component": "payment",
+    "affected_dependency": "payment",
+    "outcomes": {
+      "attempted": 3,
+      "succeeded": 0,
+      "failed": 3
+    }
+  },
+  "capture": {
+    "format": "otlp_json",
+    "path": "spans.json",
+    "sha256": "90e5b11a3ba3127e9117788377f3458fb306a95d7a2c5c4843dae1552d5bd870"
+  },
+  "quality": {
+    "expected_operations": 3,
+    "aligned_operations": 3,
+    "capture_complete": true
+  },
+  "sensitivity": {
+    "classification": "synthetic"
+  }
+}

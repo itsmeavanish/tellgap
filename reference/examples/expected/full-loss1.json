@@ -1,0 +1,30 @@
+{
+  "case_files": 12,
+  "cross_label_pairs": 66,
+  "loss_per_run": 1,
+  "base_blind_pairs": [
+    [
+      "provider_busy/run.jsonl",
+      "provider_down/run.jsonl"
+    ]
+  ],
+  "new_blind_pairs": [],
+  "retain": [],
+  "extra_record_bytes": 0,
+  "event_record_bytes": {
+    "api/accepted": 516,
+    "db/outbox": 492,
+    "inbox/delivered": 484,
+    "mail/attempt": 504,
+    "provider/committed": 484,
+    "provider/received": 516,
+    "queue/available": 528,
+    "queue/lease": 480,
+    "relay/loaded": 492,
+    "relay/published": 528,
+    "worker/started": 504
+  },
+  "policy_after_repair": {
+    "drop": []
+  }
+}

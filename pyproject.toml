@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tellgap"
+version = "0.1.0.dev0"
+description = "A test for your telemetry: fails when a change would make two recorded failures impossible to tell apart."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+authors = [{ name = "Avanish Upadhyay" }]
+keywords = ["observability", "opentelemetry", "telemetry", "testing", "ci"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: 12",
+  "Programming Language :: Python :: 3 :: 13",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+]
+dependencies = []
+
+[project.optional-dependencies]
+yaml = ["PyYAML>=6"]
+dev = ["pytest>=8", "hypothesis>=6", "PyYAML>=6"]
+
+[project.scripts]
+tellgap = "tellgap.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/itsmeavanish/tellgap"
+Issues = "https://github.com/itsmeavanish/tellgap/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tellgap = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:cacheprovider"

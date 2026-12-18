@@ -1,0 +1,9 @@
+{
+  "drop": [
+    "provider/committed",
+    "provider/received",
+    "queue/available",
+    "relay/loaded",
+    "worker/started"
+  ]
+}

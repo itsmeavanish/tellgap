@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceGap · Ticket delivery</title>
+<style>
+:root{--ink:#19233b;--sub:#546379;--line:#dce2ed;--accent:#4244bf;--fail:#ae331f;--green:#007456;--mono:Consolas,ui-monospace,monospace}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:var(--ink);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{width:min(1100px,93%);margin:auto}nav,.flex,.stats,.brand,.buttons,button,.check{display:flex;align-items:center}
+nav,.flex,.check{justify-content:space-between;gap:10px}header{background:#18223c;color:white}nav{height:65px}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.6px;gap:11px}.brand span{font:13px var(--mono);color:#c1cae5;letter-spacing:0}
+.tag{font-size:13px;color:#ccd6f5}.tag:before{display:inline-block;background:#6ae2bf;width:8px;height:8px;border-radius:100%;content:"";margin-right:7px}
+main{padding:30px 0}p,h1,h2,h3{margin:0}h1{font-size:clamp(29px,3.8vw,44px);line-height:1.14;letter-spacing:-.045em;margin:8px 0 10px}
+h2{font-size:19px;letter-spacing:-.5px}h3{font-size:15px}p,.quiet{color:var(--sub)}p{font-size:15px}
+.kicker,.th{color:var(--accent);font:600 12px/1.4 var(--mono);letter-spacing:1.1px;text-transform:uppercase}
+.th{color:var(--sub);font-size:11px}.panel,.stats{border-radius:13px;border:1px solid var(--line);background:white}
+.stats{margin:22px 0 16px;display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0}
+.stats div{padding:0 20px}.stats div+div{border-left:1px solid var(--line)}.stats strong{display:block;font-size:27px;letter-spacing:-1px;line-height:1.3;font-variant-numeric:tabular-nums}.stats small{font-size:13px;color:var(--sub)}
+.panes{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}.pad{padding:21px 23px;min-width:0}
+.status{display:inline-block;font-size:12px;font-weight:650;background:#fcece8;color:var(--fail);border-radius:6px;padding:5px 9px}
+.status.good{background:#dff7ef;color:var(--green)}.desc{margin:7px 0 16px;font-size:14px}button,.save{cursor:pointer;border:1px solid #ccd6e4;border-radius:8px;background:white;padding:9px 14px;font:600 13px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;color:var(--ink);text-decoration:none;justify-content:center}
+button:hover,.save:hover{background:#f3f5fc}.primary{background:var(--accent);border-color:transparent;color:white}.primary:hover{background:#303396}
+button:disabled{opacity:.55;cursor:default}.buttons{gap:8px;flex-wrap:wrap}.reset{border:0;color:var(--accent);padding:5px 7px}
+input{cursor:pointer;accent-color:var(--accent);width:16px;height:16px;vertical-align:middle;margin:0 7px 0 0}
+label{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #74a7f9;outline-offset:3px}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:7px 6px;border-bottom:1px solid #ebeff6}th{font-size:13px;font-weight:600;background:#f3f6fb;vertical-align:bottom}td:not(:first-child),th:not(:first-child){text-align:center;width:23%}
+code{font:13px var(--mono);overflow-wrap:anywhere}tr.diff{background:#e6faf4;color:#076548;font-weight:700}tr.hide{background:#fbfbfd;color:#737f90}td.dropped{color:var(--fail)}
+.notice{padding:13px 15px;margin-top:15px;background:#f3f3ff;border-radius:9px;color:#353795;font-size:14px;overflow-wrap:anywhere}
+.notice b{display:block;margin-bottom:3px}.check{font-size:13px;border-bottom:1px solid #eef1f6;padding:6px 0}
+.check:hover{background:#f7f7ff}.check span:last-child{font:12px var(--mono);color:var(--sub)}
+.setting{margin:15px 0;display:block;font-size:14px;font-weight:600}.small{font-size:13px;line-height:1.5}
+.log{margin-top:16px}.pair{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:14px}.pair span{flex:1}.pair i{font-style:normal;color:#989eae}
+li{margin-bottom:6px}.foot{padding:14px 2px 0}.tally{color:var(--accent);font:13px var(--mono)}summary{color:var(--accent);cursor:pointer;font-weight:600;margin:13px 0 7px}
+@media(max-width:850px){.panes{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;row-gap:16px}.stats div:nth-child(3){border-left:0}.brand span{display:none}.tag{font-size:12px}.pad{padding:17px}.stats strong{font-size:23px}}
+@media(max-width:500px){nav{height:58px}.brand{font-size:19px}.stats div{padding:0 12px}.stats small{font-size:12px}.tag{font-size:11px}.flex{flex-wrap:wrap}td,th{padding:7px 3px}code{font-size:12px}.pair{font-size:13px}.wrap{width:94%}.pad{padding:15px}table{table-layout:fixed}td:not(:first-child),th:not(:first-child){width:25%}th{font-size:12px}main{padding-top:21px}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#595fdf"/><path d="M7 10h7l5 12h6M7 22h5l2-4M25 10h-5l-2 4" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg> TraceGap <span>/ ticket-delivery</span></div><div class="tag">Local experiment · 12 scenarios</div></nav></header>
+<main class="wrap">
+<div class="kicker">Pull request review &nbsp; / &nbsp; Logging policy</div>
+<h1>One registration. Two passes. Why?</h1>
+<p>The queue may have delivered the job twice, or the mail client may have retried after losing a reply. Which evidence would you keep?</p>
+<noscript><p>Open the downloaded report in a browser with JavaScript enabled. The proposed filter hides the difference between these two incidents. Keeping queue/lease restores it when no records are lost.</p></noscript>
+<div class="stats" aria-live="polite">
+<div><strong id="pairs">66</strong><small>Scenario pairs</small></div>
+<div><strong id="new">2</strong><small>Newly ambiguous pairs</small></div>
+<div><strong id="old">1</strong><small>Already ambiguous</small></div>
+<div><strong id="saved">54.3%</strong><small>Record bytes removed</small></div>
+</div>
+<div class="panes">
+<section class="panel pad">
+<div class="flex"><h2>Compare the evidence</h2><span id="pairState" class="status"></span></div>
+<p class="desc">Each value counts a named event in one run. Both scenarios write two passes to the simulated inbox.</p>
+<table><thead><tr><th>Event</th><th>Queue<br>redelivery</th><th>Client<br>retry</th></tr></thead><tbody id="evidence"></tbody></table>
+<div id="note" class="notice"></div>
+<details><summary>How does one record change the result?</summary>
+<p class="small">The queue gives the job to a worker twice in the redelivery case. In the other case, one worker sends twice. If one of the two lease records disappears, the count can fall from two to one. The worker's start event gives this pair a second count under the one-record loss model.</p>
+</details>
+</section>
+<section class="panel pad">
+<div class="flex"><h2>Choose events to keep</h2><button class="reset" id="reset">Reset proposal</button></div>
+<p class="desc">Tick events to retain them. The byte counts cover all 12 runs.</p>
+<div id="options"></div>
+<label class="setting"><input id="loss" type="checkbox">Allow one missing record per run</label>
+<div class="buttons"><button id="repair" class="primary">Restore minimum</button><a id="download" class="save" download="policy.json">Save policy</a></div>
+<p class="small" style="margin-top:10px" id="summary"></p>
+</section></div>
+<section class="panel pad log"><div class="flex"><h2>What would become harder to diagnose?</h2><span class="tally" id="total"></span></div>
+<p class="desc">These incidents were distinguishable using all event counts. The selected policy can make their evidence identical.</p>
+<div id="conflicts"></div>
+<details><summary>What the original logs already miss</summary><div id="previous"></div>
+<p class="small">The provider's simulated 429 and 503 responses have the same event counts. An explicit response class could help distinguish them. Keeping more copies of the same counts cannot resolve this.</p></details></section>
+<p class="foot small">This report uses named event counts from a local SQLite example. It excludes timestamps, message bodies, identifiers, metrics and ordering. Bytes are compact JSON log records, excluding export envelopes. They do not estimate a vendor bill. The report runs offline.</p>
+</main>
+<script id="runs" type="application/json">{"labels": {"healthy": "Delivered once", "outbox_missing": "Outbox write skipped", "publish_paused": "Relay paused after reading", "queue_stalled": "No worker claimed the task", "render_failed": "Worker failed before sending", "provider_busy": "Provider returned 429", "provider_down": "Provider returned 503", "outbox_duplicate": "Two outbox entries", "publish_retried": "Relay published twice", "queue_redelivery": "Queue redelivered the job", "send_retried": "Client retried after a lost reply", "inbox_duplicate": "Provider delivered twice"}, "cost": {"api/accepted": 516, "db/outbox": 492, "inbox/delivered": 484, "mail/attempt": 504, "provider/committed": 484, "provider/received": 516, "queue/available": 528, "queue/lease": 480, "relay/loaded": 492, "relay/published": 528, "worker/started": 504}, "drop": ["queue/lease", "worker/started", "relay/loaded", "queue/available", "provider/received", "provider/committed"], "runs": {"healthy": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 1, "worker/started": 1, "mail/attempt": 1, "provider/received": 1, "provider/committed": 1, "inbox/delivered": 1}, "inbox_duplicate": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 1, "worker/started": 1, "mail/attempt": 1, "provider/received": 1, "provider/committed": 2, "inbox/delivered": 2}, "outbox_duplicate": {"api/accepted": 1, "db/outbox": 2, "relay/loaded": 2, "relay/published": 2, "queue/available": 2, "queue/lease": 2, "worker/started": 2, "mail/attempt": 2, "provider/received": 2, "provider/committed": 2, "inbox/delivered": 2}, "outbox_missing": {"api/accepted": 1}, "provider_busy": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 1, "worker/started": 1, "mail/attempt": 1, "provider/received": 1}, "provider_down": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 1, "worker/started": 1, "mail/attempt": 1, "provider/received": 1}, "publish_paused": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1}, "publish_retried": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 2, "queue/available": 2, "queue/lease": 2, "worker/started": 2, "mail/attempt": 2, "provider/received": 2, "provider/committed": 2, "inbox/delivered": 2}, "queue_redelivery": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 2, "worker/started": 2, "mail/attempt": 2, "provider/received": 2, "provider/committed": 2, "inbox/delivered": 2}, "queue_stalled": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1}, "render_failed": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 1, "worker/started": 1}, "send_retried": {"api/accepted": 1, "db/outbox": 1, "relay/loaded": 1, "relay/published": 1, "queue/available": 1, "queue/lease": 1, "worker/started": 1, "mail/attempt": 2, "provider/received": 2, "provider/committed": 2, "inbox/delivered": 2}}}</script>
+<script>
+function analyze(D,keep,budget){
+ const keys=Object.keys(D.cost), ids=Object.keys(D.runs), before=[],after=[], all=[];
+ const delta=(a,b,k)=>(D.runs[a][k]||0)-(D.runs[b][k]||0);
+ function d([a,b],list){
+  let f=0,r=0;
+  for(const k of list){const n=delta(a,b,k); if(n>0)f+=n;else r-=n}
+  return Math.max(f,r)
+ }
+ for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++){
+  const pair=[ids[i],ids[j]]; all.push(pair);
+  if(d(pair,keys)<=budget)before.push(pair);
+  else if(d(pair,keep)<=budget)after.push(pair)
+ }
+ const sum=list=>list.reduce((n,k)=>n+D.cost[k],0);
+ const candidates=keys.filter(k=>!keep.includes(k)&&after.some(([a,b])=>delta(a,b,k)!==0));
+ let patch=[],extra=Infinity;
+ for(let mask=0;mask<(1<<candidates.length);mask++){
+  const add=candidates.filter((k,i)=>mask&(1<<i)),cost=sum(add);
+  if(cost>extra || (cost===extra && (add.length>patch.length ||
+    (add.length===patch.length && add.join('\0')>=patch.join('\0')))))continue;
+  const proposed=[...keep,...add];
+  if(after.every(pair=>d(pair,proposed)>budget)){patch=add;extra=cost}
+ }
+ return {patch,extra,before,after,pairs:all.length,removed:sum(keys)-sum(keep),total:sum(keys),
+         featured:d(['queue_redelivery','send_retried'],keep)>budget}
+}
+</script>
+<script>
+const el=id=>document.getElementById(id),D=JSON.parse(el('runs').textContent);
+const ids=['queue_redelivery','send_retried'],keys=Object.keys(D.cost);
+let fix=[];
+const controls=keys.map(k=>{
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.addEventListener('change',render);
+ const name=document.createElement('span'),txt=document.createElement('code');
+ txt.textContent=k;name.append(box,txt);
+ const size=document.createElement('span');size.textContent=D.cost[k]+' B';
+ label.className='check';label.append(name,size);el('options').append(label);return box;
+});
+function pairs(target,list){
+ const part=el(target);part.replaceChildren();
+ if(!list.length)part.textContent='No pairs in this group.';
+ for(const [a,b] of list){
+  const row=document.createElement('div');row.className='pair';
+  const p=document.createElement('span'),q=document.createElement('span'),i=document.createElement('i');
+  p.textContent=D.labels[a];q.textContent=D.labels[b];i.textContent='↔';row.append(p,i,q);part.append(row)
+ }
+}
+function render(){
+ const keep=keys.filter((k,i)=>controls[i].checked),budget=Number(el('loss').checked);
+ const result=analyze(D,keep,budget);fix=result.patch;
+ el('pairs').textContent=result.pairs;el('old').textContent=result.before.length;
+ el('new').textContent=result.after.length;el('new').style.color=result.after.length?'#ae331f':'#007456';
+ el('saved').textContent=(100*result.removed/result.total).toFixed(1)+'%';
+ el('evidence').replaceChildren();
+ for(const k of keys){
+  const row=el('evidence').insertRow(),key=document.createElement('code');key.textContent=k;row.insertCell().append(key);
+  const vals=ids.map(s=>D.runs[s][k]||0);
+  const on=keep.includes(k),different=vals[0]!==vals[1];
+  row.className=on?(different?'diff':''):'hide';
+  for(const v of vals){const cell=row.insertCell();cell.textContent=on?v:'Dropped';if(!on&&different)cell.className='dropped'}
+ }
+ el('pairState').textContent=result.featured?'Distinguishable':budget?'Can overlap':'Identical counts';
+ el('pairState').className='status'+(result.featured?' good':'');
+ const title=document.createElement('b');
+ title.textContent=result.after.length?'Restore '+fix.length+' event '+(fix.length===1?'type':'types')+' · +'+result.extra+' B':'All baseline distinctions preserved';
+ el('note').replaceChildren(title,document.createTextNode(result.after.length?fix.join(', '):'This policy preserves the distinctions observed in this test set under the selected loss model.'));
+ el('repair').disabled=!fix.length;
+ el('summary').textContent=result.removed+' of '+result.total+' event bytes removed. Restore minimum adds back the smallest byte total that resolves all new pairs.';
+ el('total').textContent=result.after.length+' new';
+ const policy=JSON.stringify({drop:keys.filter(k=>!keep.includes(k))},null,2);
+ el('download').href='data:application/json;charset=utf-8,'+encodeURIComponent(policy);
+ pairs('conflicts',result.after);pairs('previous',result.before)
+}
+function reset(){controls.forEach((box,i)=>box.checked=!D.drop.includes(keys[i]));el('loss').checked=false;render()}
+el('repair').onclick=()=>{fix.forEach(k=>controls[keys.indexOf(k)].checked=true);render()};
+el('loss').onchange=render;el('reset').onclick=reset;reset();
+</script>
+</body></html>

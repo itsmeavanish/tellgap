@@ -1,0 +1,952 @@
+[
+  {
+    "base": "examples/full.json",
+    "candidate": "proposed.json",
+    "loss": 0,
+    "exit_code": 1,
+    "base_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "resolved_blind_pairs": [],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "retain": [
+      "queue/lease"
+    ],
+    "extra_record_bytes": 480,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  },
+  {
+    "base": "policy.json",
+    "candidate": "proposed.json",
+    "loss": 0,
+    "exit_code": 1,
+    "base_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "resolved_blind_pairs": [],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "retain": [
+      "queue/lease"
+    ],
+    "extra_record_bytes": 480,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  },
+  {
+    "base": "proposed.json",
+    "candidate": "policy.json",
+    "loss": 0,
+    "exit_code": 0,
+    "base_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "new_pairs": [],
+    "resolved_blind_pairs": [
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "retain": [],
+    "extra_record_bytes": 0,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  },
+  {
+    "base": "proposed.json",
+    "candidate": "proposed.json",
+    "loss": 0,
+    "exit_code": 0,
+    "base_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [],
+    "resolved_blind_pairs": [],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "retain": [],
+    "extra_record_bytes": 0,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "queue/lease",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  },
+  {
+    "base": "examples/alternate.json",
+    "candidate": "proposed.json",
+    "loss": 0,
+    "exit_code": 1,
+    "base_blind_pairs": [
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "resolved_blind_pairs": [
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ]
+    ],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "retain": [
+      "queue/lease"
+    ],
+    "extra_record_bytes": 480,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  },
+  {
+    "base": "proposed.json",
+    "candidate": "examples/alternate.json",
+    "loss": 0,
+    "exit_code": 1,
+    "base_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "new_pairs": [
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ]
+    ],
+    "resolved_blind_pairs": [
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "retain": [
+      "db/outbox"
+    ],
+    "extra_record_bytes": 492,
+    "policy_after_repair": {
+      "drop": [
+        "relay/loaded"
+      ]
+    }
+  },
+  {
+    "base": "policy.json",
+    "candidate": "proposed.json",
+    "loss": 1,
+    "exit_code": 1,
+    "base_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [
+      [
+        "inbox_duplicate/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "send_retried/run.jsonl"
+      ]
+    ],
+    "resolved_blind_pairs": [],
+    "persistent_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "retain": [
+      "queue/lease"
+    ],
+    "extra_record_bytes": 480,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  },
+  {
+    "base": "examples/full.json",
+    "candidate": "proposed.json",
+    "loss": 1,
+    "exit_code": 1,
+    "base_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "resolved_blind_pairs": [],
+    "persistent_blind_pairs": [
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ]
+    ],
+    "retain": [
+      "provider/committed",
+      "provider/received",
+      "queue/available",
+      "queue/lease",
+      "relay/loaded",
+      "worker/started"
+    ],
+    "extra_record_bytes": 3004,
+    "policy_after_repair": {
+      "drop": []
+    }
+  },
+  {
+    "base": "policy.json",
+    "candidate": "policy.json",
+    "loss": 1,
+    "exit_code": 0,
+    "base_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "candidate_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "new_pairs": [],
+    "resolved_blind_pairs": [],
+    "persistent_blind_pairs": [
+      [
+        "healthy/run.jsonl",
+        "inbox_duplicate/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_busy/run.jsonl"
+      ],
+      [
+        "healthy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "inbox_duplicate/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "outbox_duplicate/run.jsonl",
+        "publish_retried/run.jsonl"
+      ],
+      [
+        "outbox_missing/run.jsonl",
+        "publish_paused/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "provider_down/run.jsonl"
+      ],
+      [
+        "provider_busy/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "provider_down/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      [
+        "publish_paused/run.jsonl",
+        "queue_stalled/run.jsonl"
+      ],
+      [
+        "publish_retried/run.jsonl",
+        "queue_redelivery/run.jsonl"
+      ],
+      [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ]
+    ],
+    "retain": [],
+    "extra_record_bytes": 0,
+    "policy_after_repair": {
+      "drop": [
+        "provider/committed",
+        "provider/received",
+        "queue/available",
+        "relay/loaded",
+        "worker/started"
+      ]
+    }
+  }
+]

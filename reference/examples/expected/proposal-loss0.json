@@ -1,0 +1,85 @@
+{
+  "case_files": 12,
+  "cross_label_pairs": 66,
+  "loss_per_run": 0,
+  "base_blind_pairs": [
+    [
+      "provider_busy/run.jsonl",
+      "provider_down/run.jsonl"
+    ]
+  ],
+  "new_blind_pairs": [
+    {
+      "pair": [
+        "queue_redelivery/run.jsonl",
+        "send_retried/run.jsonl"
+      ],
+      "common_counts": {
+        "api/accepted": 1,
+        "db/outbox": 1,
+        "inbox/delivered": 2,
+        "mail/attempt": 2,
+        "relay/published": 1
+      },
+      "removed_differences": {
+        "queue/lease": [
+          2,
+          1
+        ],
+        "worker/started": [
+          2,
+          1
+        ]
+      }
+    },
+    {
+      "pair": [
+        "queue_stalled/run.jsonl",
+        "render_failed/run.jsonl"
+      ],
+      "common_counts": {
+        "api/accepted": 1,
+        "db/outbox": 1,
+        "inbox/delivered": 0,
+        "mail/attempt": 0,
+        "relay/published": 1
+      },
+      "removed_differences": {
+        "queue/lease": [
+          0,
+          1
+        ],
+        "worker/started": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "retain": [
+    "queue/lease"
+  ],
+  "extra_record_bytes": 480,
+  "event_record_bytes": {
+    "api/accepted": 516,
+    "db/outbox": 492,
+    "inbox/delivered": 484,
+    "mail/attempt": 504,
+    "provider/committed": 484,
+    "provider/received": 516,
+    "queue/available": 528,
+    "queue/lease": 480,
+    "relay/loaded": 492,
+    "relay/published": 528,
+    "worker/started": 504
+  },
+  "policy_after_repair": {
+    "drop": [
+      "provider/committed",
+      "provider/received",
+      "queue/available",
+      "relay/loaded",
+      "worker/started"
+    ]
+  }
+}

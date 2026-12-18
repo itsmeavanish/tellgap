@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Test and tool caches
+.pytest_cache/
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+
+# Generated reports
+review.md
+
+# Captured telemetry is never committed by default (docs/design.md, section 18).
+# Small synthetic fixtures in reference/ and fixtures/ are committed deliberately.
+captures/
+*.otlp.json
+*.otlp.jsonl
+
+# Local scratch
+.cache/

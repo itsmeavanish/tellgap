@@ -1,0 +1,16 @@
+{
+  "scope": "trace",
+  "selection": {
+    "type": "workflow",
+    "workflow": [
+      {
+        "root_name": [
+          "checkout"
+        ]
+      }
+    ],
+    "slot_attribute": "tellgap.slot"
+  },
+  "representation": "K1",
+  "required_repeats": 2
+}

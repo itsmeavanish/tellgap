@@ -1,0 +1,16 @@
+{
+  "corpus_id": "toy-checkout",
+  "variant": "unstable",
+  "captures": [
+    "healthy/healthy-run-1",
+    "healthy/healthy-run-2",
+    "payment_failure/payment_failure-run-1",
+    "payment_failure/payment_failure-run-2",
+    "payment_unreachable/payment_unreachable-run-1",
+    "payment_unreachable/payment_unreachable-run-2",
+    "provider_busy/provider_busy-run-1",
+    "provider_busy/provider_busy-run-2",
+    "provider_down/provider_down-run-1",
+    "provider_down/provider_down-run-2"
+  ]
+}

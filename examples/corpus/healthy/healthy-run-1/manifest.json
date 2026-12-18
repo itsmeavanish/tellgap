@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "identity": {
+    "corpus_id": "toy-checkout",
+    "capture_id": "healthy-run-1",
+    "scenario_id": "healthy",
+    "failure_class": "healthy",
+    "role": "healthy"
+  },
+  "workflow": {
+    "name": "checkout",
+    "symptom": "checkout_ok"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "workload_digest": "87695fdac81728b9d7f2d4a1335c2632bb5e6ba1bed21d2dff0254fba31c7d5b",
+    "fault_configuration_digest": "87695fdac81728b9d7f2d4a1335c2632bb5e6ba1bed21d2dff0254fba31c7d5b",
+    "probe_version": "toy-checkout/1"
+  },
+  "ground_truth": {
+    "verified_by": "toy generator (constructed, not observed)",
+    "root_cause_component": null,
+    "affected_dependency": null,
+    "outcomes": {
+      "attempted": 3,
+      "succeeded": 3,
+      "failed": 0
+    }
+  },
+  "capture": {
+    "format": "otlp_json",
+    "path": "spans.json",
+    "sha256": "1a6958df072af8f331b2008de8448e675f3b70469ad5fa1f59d106a05256c389"
+  },
+  "quality": {
+    "expected_operations": 3,
+    "aligned_operations": 3,
+    "capture_complete": true
+  },
+  "sensitivity": {
+    "classification": "synthetic"
+  }
+}

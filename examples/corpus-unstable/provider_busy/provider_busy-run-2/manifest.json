@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "identity": {
+    "corpus_id": "toy-checkout",
+    "capture_id": "provider_busy-run-2",
+    "scenario_id": "provider_busy",
+    "failure_class": "provider_busy",
+    "role": "fault"
+  },
+  "workflow": {
+    "name": "checkout",
+    "symptom": "checkout_error"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "workload_digest": "13618756cfa85f0090c9d5a67db13f948a89279251a437a13871928b2ae642cb",
+    "fault_configuration_digest": "13618756cfa85f0090c9d5a67db13f948a89279251a437a13871928b2ae642cb",
+    "probe_version": "toy-checkout/1"
+  },
+  "ground_truth": {
+    "verified_by": "toy generator (constructed, not observed)",
+    "root_cause_component": "payment-provider",
+    "affected_dependency": "payment-provider",
+    "outcomes": {
+      "attempted": 3,
+      "succeeded": 0,
+      "failed": 3
+    }
+  },
+  "capture": {
+    "format": "otlp_json",
+    "path": "spans.json",
+    "sha256": "834cff0cd861637c24f83b387d2b5476139258a431cda74ab14bb4634ec8de61"
+  },
+  "quality": {
+    "expected_operations": 3,
+    "aligned_operations": 3,
+    "capture_complete": true
+  },
+  "sensitivity": {
+    "classification": "synthetic"
+  }
+}

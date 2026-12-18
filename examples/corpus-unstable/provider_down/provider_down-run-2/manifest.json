@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "identity": {
+    "corpus_id": "toy-checkout",
+    "capture_id": "provider_down-run-2",
+    "scenario_id": "provider_down",
+    "failure_class": "provider_down",
+    "role": "fault"
+  },
+  "workflow": {
+    "name": "checkout",
+    "symptom": "checkout_error"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "workload_digest": "88d4fe53495a40665aaae02cd88f9a1ea5def863d0192241d5e78b7cb770e379",
+    "fault_configuration_digest": "88d4fe53495a40665aaae02cd88f9a1ea5def863d0192241d5e78b7cb770e379",
+    "probe_version": "toy-checkout/1"
+  },
+  "ground_truth": {
+    "verified_by": "toy generator (constructed, not observed)",
+    "root_cause_component": "payment-provider",
+    "affected_dependency": "payment-provider",
+    "outcomes": {
+      "attempted": 3,
+      "succeeded": 0,
+      "failed": 3
+    }
+  },
+  "capture": {
+    "format": "otlp_json",
+    "path": "spans.json",
+    "sha256": "9192fe78c78084b5294e9a707d1263e5e9d25df1f7218ac861920351601bbbcd"
+  },
+  "quality": {
+    "expected_operations": 3,
+    "aligned_operations": 3,
+    "capture_complete": true
+  },
+  "sensitivity": {
+    "classification": "synthetic"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0",
+  "identity": {
+    "corpus_id": "toy-checkout",
+    "capture_id": "payment_unreachable-run-1",
+    "scenario_id": "payment_unreachable",
+    "failure_class": "payment_unreachable",
+    "role": "fault"
+  },
+  "workflow": {
+    "name": "checkout",
+    "symptom": "checkout_error"
+  },
+  "provenance": {
+    "source": "synthetic",
+    "workload_digest": "0c49c54badff4f0379db1d9fa9bf7e18a72d1e2c0250beaed9b1306fde27ba6c",
+    "fault_configuration_digest": "0c49c54badff4f0379db1d9fa9bf7e18a72d1e2c0250beaed9b1306fde27ba6c",
+    "probe_version": "toy-checkout/1"
+  },
+  "ground_truth": {
+    "verified_by": "toy generator (constructed, not observed)",
+    "root_cause_component": "payment-provider",
+    "affected_dependency": "payment-provider",
+    "outcomes": {
+      "attempted": 3,
+      "succeeded": 0,
+      "failed": 3
+    }
+  },
+  "capture": {
+    "format": "otlp_json",
+    "path": "spans.json",
+    "sha256": "a72f90ba8078375ecfd46df063c006ca4359b93e2e5ef5d3c6e3597d41f792a2"
+  },
+  "quality": {
+    "expected_operations": 3,
+    "aligned_operations": 3,
+    "capture_complete": true
+  },
+  "sensitivity": {
+    "classification": "synthetic"
+  }
+}

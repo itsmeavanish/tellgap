@@ -90,11 +90,13 @@ runs:
         fi
         echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
+    # actions/checkout only accepts a path inside the workspace, so the base commit
+    # lives in a hidden directory there rather than in the runner's temp directory.
     - name: Check out the base commit (the baseline policy only)
       uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       with:
         ref: ${{ steps.base.outputs.sha }}
-        path: ${{ runner.temp }}/tellgap-base
+        path: ${{ github.workspace }}/.tellgap-base
         sparse-checkout: ${{ inputs.baseline-policy }}
         sparse-checkout-cone-mode: false
         persist-credentials: false
@@ -133,7 +135,7 @@ runs:
         fi
         set +e
         tellgap check "$CORPUS" \
-          --base "$RUNNER_TEMP/tellgap-base/$BASELINE_POLICY" \
+          --base "$GITHUB_WORKSPACE/.tellgap-base/$BASELINE_POLICY" \
           --candidate "$CANDIDATE_POLICY" \
           --cost-mode "$COST_MODE" --max-units "$MAX_UNITS" --max-evaluations "$MAX_EVALUATIONS" \
           --json "$REPORT_DIR/report.json" --markdown "$REPORT_DIR/summary.md" \

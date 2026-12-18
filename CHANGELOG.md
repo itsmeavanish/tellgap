@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[SemVer](https://semver.org/). Milestones end on evidence, not on dates, so
+entries say what became true rather than when it was due.
+
+## [Unreleased]
+
+### Added
+
+- `tellgap check`: compares a candidate telemetry policy against a baseline over
+  a labelled corpus and reports, with a witness, every pair of failure classes
+  that becomes impossible to tell apart.
+- `tellgap audit`: lists every pair of failure classes one policy cannot tell apart.
+- `tellgap validate`: loads a corpus and reports what it contains.
+- `tellgap demo`: writes a small example and fails it on purpose.
+- `tellgap enforce`: maps a TellGap exit code to a job result for CI wrappers.
+- Exit-code contract: 0 no regression on the corpus, 1 regression found,
+  2 input error, 3 insufficient evidence, with precedence 2, 1, 3, 0.
+- Repeatability and completeness screen per scenario and view, with reasons:
+  `no_observations`, `under_repeated`, `unstable`, `incomplete`.
+- Restoration search: the cheapest candidate rules to give back, with labels
+  `optimal`, `feasible`, `bounded_approximation`, `no_supported_repair`,
+  `search_inconclusive`; costs uniform or measured as volume; optional
+  verification on a separate capture set.
+- Corpus manifest v1 with digests, an analysis configuration separate from it,
+  and a policy representation of three record-local rule kinds.
+- Reports as text, JSON and Markdown, byte-identical across runs, with optional
+  redaction of evidence keys.
+- A GitHub Action with base-commit resolution, read-only permissions, pinned
+  third-party actions, step summary, artifact and enforcement.
+- A committed toy corpus with seven example policies; a benchmark script with
+  measured figures; thirteen decision records.
+
+### Corrected during implementation
+
+- The restoration search no longer assumes that giving back more rules keeps a
+  repaired pair apart. That is false for count-based evidence; see
+  [ADR 0013](docs/decisions/0013-restoration-not-monotone.md).
+
+### Not yet
+
+- The five demonstration cases on a real workload.
+- Conformance against a pinned OpenTelemetry Collector.
+- The research track.

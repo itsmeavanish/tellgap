@@ -50,9 +50,15 @@ entries say what became true rather than when it was due.
 - The action ran on GitHub on [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1):
   a breaking telemetry change failed the job with a witness; the suggested
   restoration passed it.
+- The acceptance cases ran on real OpenTelemetry Demo spans
+  ([docs/real-data-slice.md](docs/real-data-slice.md)): 300 of 300 checkouts
+  captured, five identical executions per scenario in steady state, a harmless
+  change passing, a breaking change failing with a witness and the cheapest
+  repair suggested, an unstable corpus exiting 3. The capture files are not in
+  the repository; the reports are.
 
 ### Not yet
 
-- The five demonstration cases on a real workload.
-- Conformance against a pinned OpenTelemetry Collector.
+- Conformance against a pinned OpenTelemetry Collector. The v0.1.0 acceptance
+  criteria are otherwise met, so the version stays `0.1.0.dev0`.
 - The research track.

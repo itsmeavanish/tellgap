@@ -66,12 +66,25 @@ exists for that. Restoring can also re-create a collision
 assume more restoration is always better. A restoration never clears the check;
 apply it and run again.
 
-## Not shown on a real workload
+## Shown on one real workload, in steady state
 
-As of this commit TellGap has been exercised on synthetic corpora only. The
-OpenTelemetry Demo capture that the design calls for is in progress. Until a
-real capture repeats, completes and separates its classes, the central
-demonstration is missing.
+The acceptance cases ran on real OpenTelemetry Demo spans
+([docs/real-data-slice.md](real-data-slice.md)): 300 of 300 checkouts captured,
+five identical executions per scenario, a harmless change passing, a breaking
+change failing with a witness, and an unstable corpus exiting 3. That is one
+workflow of one demo application on one machine, after warm-up, with a scripted
+client. It is evidence that real captures can repeat, not that yours will. It
+says nothing about repeatability across stack launches, under load-generator or
+browser traffic, or under capture loss.
+
+## A corpus's labels decide what the gate protects
+
+Whether two faults count as the same symptom is a decision made when the corpus
+is built, and it decides whether their collision blocks the pull request. In the
+real-data slice both payment faults were labelled `checkout_failed`, so a change
+that made them indistinguishable was a regression. With different symptoms the
+same change would have passed. There is no correct labelling independent of what
+an operator needs to tell apart.
 
 ## The research track is not implemented
 

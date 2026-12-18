@@ -1,9 +1,14 @@
 # Experiments (research track)
 
-The distributional analysis is research. Nothing in the pull-request gate
-depends on it (ADR 0001), and none of it is implemented in v0.1.0. This
-directory records what would be measured and how, so that a later implementation
-is held to a pre-registration rather than to whatever it finds.
+Two things live here, neither of them part of the package.
+
+- `real-data-slice/` built the corpora for, and ran TellGap on, the OpenTelemetry
+  Demo capture set. Its output is `docs/real-data-slice.md`. It is evidence, not a
+  dependency: nothing in `src/tellgap` imports it.
+- The research track below. The distributional analysis is research. Nothing in
+  the pull-request gate depends on it (ADR 0001), and none of it is implemented in
+  v0.1.0. What follows records what would be measured and how, so that a later
+  implementation is held to a pre-registration rather than to whatever it finds.
 
 ## Question
 

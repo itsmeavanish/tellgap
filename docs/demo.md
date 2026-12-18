@@ -41,9 +41,11 @@ Everything above, then:
 
 - **A real Collector edit.** Beats 2 to 4 use `examples/policies/collector.json`,
   TellGap's representation of the change. Showing a real `otelcol` config being
-  edited needs the conformance run and a real corpus.
-- **The five cases on a real workload.** The OpenTelemetry Demo capture is in
-  progress.
+  edited needs the conformance run.
+- **The cases run live on the real workload.** They have been run
+  ([docs/real-data-slice.md](real-data-slice.md)) and the reports are committed,
+  but the capture files are not in the repository, so a recording would need them
+  on the machine.
 - **The acknowledgement flow.** Not shipped; an override nobody can police is
   not an override (`action/README.md`).
 

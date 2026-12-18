@@ -1,0 +1,940 @@
+{
+  "demo_commit": "64e6e8d48ea10d91f2e221d62b727f0c74440ef8",
+  "cases": {
+    "harmless_change": {
+      "mode": "check",
+      "exit_code": 0,
+      "exit_name": "no_regression_on_corpus",
+      "corpus": {
+        "id": "otel-demo-checkout-slice",
+        "sensitivity": "public",
+        "captures": 15,
+        "scenarios": 3,
+        "failure_classes": 3
+      },
+      "capture_digests": {
+        "healthy-e1": "9c70c77c4d2a4e56f8ffeed11c622ab4420f499c1ab2bca5f2ff3f85350506da",
+        "healthy-e2": "26b22c9abb53caa643788956b812ac096e08de77ac46a68626a83de1390af8c8",
+        "healthy-e3": "0bae9159d9d347da3e310439986134e5a60fa20afa3da7f9abc927c116a7bf9a",
+        "healthy-e4": "82cdc5eff894d164863cfe6a15a4324e262d00de9915d6ae551d9e6596cbcbd6",
+        "healthy-e5": "1656c112c4f3fb88899cc3728193e10c47dff8a7c1300d757f6d5416d05c6358",
+        "payment_failure-e1": "79f4bb2488b05cec17432cdb4bb1e96385e76390be8ad78599ea68f3847b7836",
+        "payment_failure-e2": "c36b6f36819cfcd81ba428567dd9481962baecbef754e54fc8584d5fd68adb6f",
+        "payment_failure-e3": "ff8f92c943928113c01641c3e4cdc67bbb0029d63e22101ecd5559f4fe1500e1",
+        "payment_failure-e4": "6c7519a2f250d2adaab4d0584e2bcfd6ecd7d802aa8b8ce8e8df3395a6c13096",
+        "payment_failure-e5": "e23906c83b80e8165568b7cecc1b2d29ad353a4f662b4045eb51ef221e696635",
+        "payment_unreachable-e1": "050419616261b2ab227b1ddda736f01e69cc4824b976ad21e6738e02428dcf70",
+        "payment_unreachable-e2": "eee25c1bdc006febaafe83fd3a7f38aaed9656bab083ab08024d9ccb09ff2b86",
+        "payment_unreachable-e3": "12af5480fa6ca24c929a1aad0873981d3577b791c45b59bdb657d69a22d443f8",
+        "payment_unreachable-e4": "22007c37b226e3d17b297fe30c3158f45186aa375c914eb29809f68a1d9f96cd",
+        "payment_unreachable-e5": "e00f534bdee2dbebbd45cb761dda767bd2fb5849f272edf4ad098e68d1e1b25b"
+      },
+      "analysis": {
+        "scope": "trace",
+        "selection": {
+          "type": "workflow",
+          "workflow": [
+            {
+              "contains": {
+                "service": [
+                  "checkout"
+                ],
+                "name": [
+                  "oteldemo.CheckoutService/PlaceOrder"
+                ]
+              }
+            }
+          ],
+          "symptom": [],
+          "slot_attribute": null
+        },
+        "representation": "K1",
+        "required_repeats": 5
+      },
+      "policies": {
+        "baseline": {
+          "rules": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "candidate": {
+          "rules": 1,
+          "sha256": "d359c4ab35fddea7d7e27c096b54f483f3c9c66063aef51e0e3dab0090953702"
+        },
+        "change": {
+          "added": [
+            {
+              "id": "drop-payment",
+              "kind": "drop_spans",
+              "when": {
+                "service": [
+                  "payment"
+                ]
+              }
+            }
+          ],
+          "removed": [],
+          "baseline_rules_intact": true
+        }
+      },
+      "coverage": {
+        "scenarios": 3,
+        "failure_classes": 3,
+        "captures": 15,
+        "observations": {
+          "healthy": 100,
+          "payment_failure": 100,
+          "payment_unreachable": 100
+        },
+        "comparisons": 3,
+        "blocking_comparisons": 3,
+        "blocking_distinct_at_baseline": 3,
+        "blocking_regressions": 0,
+        "blocking_persistent": 0,
+        "blocking_unevaluable": 0
+      },
+      "screen": {
+        "baseline": {
+          "healthy": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_failure": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_unreachable": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "candidate": {
+          "healthy": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_failure": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_unreachable": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "left": "healthy",
+          "right": "payment_failure",
+          "type": "detection",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 2,
+            "kept_entries": [
+              27,
+              37
+            ]
+          }
+        },
+        {
+          "left": "healthy",
+          "right": "payment_unreachable",
+          "type": "detection",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 1,
+            "kept_entries": [
+              27,
+              37
+            ]
+          }
+        },
+        {
+          "left": "payment_failure",
+          "right": "payment_unreachable",
+          "type": "discrimination",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 1,
+            "kept_entries": [
+              27,
+              27
+            ]
+          }
+        }
+      ],
+      "repair": null
+    },
+    "failing_change": {
+      "mode": "check",
+      "exit_code": 1,
+      "exit_name": "regression_found",
+      "corpus": {
+        "id": "otel-demo-checkout-slice",
+        "sensitivity": "public",
+        "captures": 15,
+        "scenarios": 3,
+        "failure_classes": 3
+      },
+      "capture_digests": {
+        "healthy-e1": "9c70c77c4d2a4e56f8ffeed11c622ab4420f499c1ab2bca5f2ff3f85350506da",
+        "healthy-e2": "26b22c9abb53caa643788956b812ac096e08de77ac46a68626a83de1390af8c8",
+        "healthy-e3": "0bae9159d9d347da3e310439986134e5a60fa20afa3da7f9abc927c116a7bf9a",
+        "healthy-e4": "82cdc5eff894d164863cfe6a15a4324e262d00de9915d6ae551d9e6596cbcbd6",
+        "healthy-e5": "1656c112c4f3fb88899cc3728193e10c47dff8a7c1300d757f6d5416d05c6358",
+        "payment_failure-e1": "79f4bb2488b05cec17432cdb4bb1e96385e76390be8ad78599ea68f3847b7836",
+        "payment_failure-e2": "c36b6f36819cfcd81ba428567dd9481962baecbef754e54fc8584d5fd68adb6f",
+        "payment_failure-e3": "ff8f92c943928113c01641c3e4cdc67bbb0029d63e22101ecd5559f4fe1500e1",
+        "payment_failure-e4": "6c7519a2f250d2adaab4d0584e2bcfd6ecd7d802aa8b8ce8e8df3395a6c13096",
+        "payment_failure-e5": "e23906c83b80e8165568b7cecc1b2d29ad353a4f662b4045eb51ef221e696635",
+        "payment_unreachable-e1": "050419616261b2ab227b1ddda736f01e69cc4824b976ad21e6738e02428dcf70",
+        "payment_unreachable-e2": "eee25c1bdc006febaafe83fd3a7f38aaed9656bab083ab08024d9ccb09ff2b86",
+        "payment_unreachable-e3": "12af5480fa6ca24c929a1aad0873981d3577b791c45b59bdb657d69a22d443f8",
+        "payment_unreachable-e4": "22007c37b226e3d17b297fe30c3158f45186aa375c914eb29809f68a1d9f96cd",
+        "payment_unreachable-e5": "e00f534bdee2dbebbd45cb761dda767bd2fb5849f272edf4ad098e68d1e1b25b"
+      },
+      "analysis": {
+        "scope": "trace",
+        "selection": {
+          "type": "workflow",
+          "workflow": [
+            {
+              "contains": {
+                "service": [
+                  "checkout"
+                ],
+                "name": [
+                  "oteldemo.CheckoutService/PlaceOrder"
+                ]
+              }
+            }
+          ],
+          "symptom": [],
+          "slot_attribute": null
+        },
+        "representation": "K1",
+        "required_repeats": 5
+      },
+      "policies": {
+        "baseline": {
+          "rules": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "candidate": {
+          "rules": 3,
+          "sha256": "13eeea2d03fdaba577ec69374199703b6467c516a7519b0269a58c05b862d253"
+        },
+        "change": {
+          "added": [
+            {
+              "id": "drop-payment",
+              "kind": "drop_spans",
+              "when": {
+                "service": [
+                  "payment"
+                ]
+              }
+            },
+            {
+              "id": "drop-frontend",
+              "kind": "drop_spans",
+              "when": {
+                "service": [
+                  "frontend"
+                ]
+              }
+            },
+            {
+              "id": "drop-frontend-proxy",
+              "kind": "drop_spans",
+              "when": {
+                "service": [
+                  "frontend-proxy"
+                ]
+              }
+            }
+          ],
+          "removed": [],
+          "baseline_rules_intact": true
+        }
+      },
+      "coverage": {
+        "scenarios": 3,
+        "failure_classes": 3,
+        "captures": 15,
+        "observations": {
+          "healthy": 100,
+          "payment_failure": 100,
+          "payment_unreachable": 100
+        },
+        "comparisons": 3,
+        "blocking_comparisons": 3,
+        "blocking_distinct_at_baseline": 3,
+        "blocking_regressions": 1,
+        "blocking_persistent": 0,
+        "blocking_unevaluable": 0
+      },
+      "screen": {
+        "baseline": {
+          "healthy": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_failure": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_unreachable": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "candidate": {
+          "healthy": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_failure": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_unreachable": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "left": "healthy",
+          "right": "payment_failure",
+          "type": "detection",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 2,
+            "kept_entries": [
+              21,
+              30
+            ]
+          }
+        },
+        {
+          "left": "healthy",
+          "right": "payment_unreachable",
+          "type": "detection",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 2,
+            "kept_entries": [
+              21,
+              30
+            ]
+          }
+        },
+        {
+          "left": "payment_failure",
+          "right": "payment_unreachable",
+          "type": "discrimination",
+          "verdict": "regression",
+          "baseline_distinct": true,
+          "candidate_distinct": false,
+          "shared_evidence_vectors": 1,
+          "shared_vector_entries": 21,
+          "baseline_difference": {
+            "left_only": [
+              [
+                "frontend-proxy/POST[UNSET]",
+                1
+              ],
+              [
+                "frontend/POST /api/checkout[UNSET]",
+                2
+              ],
+              [
+                "payment/charge[ERROR]",
+                1
+              ],
+              [
+                "payment/oteldemo.PaymentService/Charge[ERROR]",
+                1
+              ]
+            ],
+            "right_only": [
+              [
+                "frontend-proxy/POST[ERROR]",
+                1
+              ],
+              [
+                "frontend/POST /api/checkout[ERROR]",
+                2
+              ]
+            ]
+          },
+          "collision_fraction": {
+            "left": 1.0,
+            "right": 1.0
+          },
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 0,
+            "lost": 2,
+            "kept_entries": []
+          }
+        }
+      ],
+      "repair": {
+        "label": "optimal",
+        "cost": 400.0,
+        "cost_mode": "volume",
+        "restored": [
+          "drop-payment"
+        ],
+        "units": [
+          [
+            "drop-payment",
+            400.0
+          ],
+          [
+            "drop-frontend",
+            1700.0
+          ],
+          [
+            "drop-frontend-proxy",
+            600.0
+          ]
+        ],
+        "evaluations": 2,
+        "alternatives": [
+          [
+            "drop-payment"
+          ]
+        ]
+      }
+    },
+    "existing_ambiguity_audit": {
+      "mode": "audit",
+      "exit_code": 0,
+      "exit_name": "no_collision_on_corpus",
+      "corpus": {
+        "id": "otel-demo-checkout-slice",
+        "sensitivity": "public",
+        "captures": 15,
+        "scenarios": 3,
+        "failure_classes": 3
+      },
+      "capture_digests": {
+        "healthy-e1": "9c70c77c4d2a4e56f8ffeed11c622ab4420f499c1ab2bca5f2ff3f85350506da",
+        "healthy-e2": "26b22c9abb53caa643788956b812ac096e08de77ac46a68626a83de1390af8c8",
+        "healthy-e3": "0bae9159d9d347da3e310439986134e5a60fa20afa3da7f9abc927c116a7bf9a",
+        "healthy-e4": "82cdc5eff894d164863cfe6a15a4324e262d00de9915d6ae551d9e6596cbcbd6",
+        "healthy-e5": "1656c112c4f3fb88899cc3728193e10c47dff8a7c1300d757f6d5416d05c6358",
+        "payment_failure-e1": "79f4bb2488b05cec17432cdb4bb1e96385e76390be8ad78599ea68f3847b7836",
+        "payment_failure-e2": "c36b6f36819cfcd81ba428567dd9481962baecbef754e54fc8584d5fd68adb6f",
+        "payment_failure-e3": "ff8f92c943928113c01641c3e4cdc67bbb0029d63e22101ecd5559f4fe1500e1",
+        "payment_failure-e4": "6c7519a2f250d2adaab4d0584e2bcfd6ecd7d802aa8b8ce8e8df3395a6c13096",
+        "payment_failure-e5": "e23906c83b80e8165568b7cecc1b2d29ad353a4f662b4045eb51ef221e696635",
+        "payment_unreachable-e1": "050419616261b2ab227b1ddda736f01e69cc4824b976ad21e6738e02428dcf70",
+        "payment_unreachable-e2": "eee25c1bdc006febaafe83fd3a7f38aaed9656bab083ab08024d9ccb09ff2b86",
+        "payment_unreachable-e3": "12af5480fa6ca24c929a1aad0873981d3577b791c45b59bdb657d69a22d443f8",
+        "payment_unreachable-e4": "22007c37b226e3d17b297fe30c3158f45186aa375c914eb29809f68a1d9f96cd",
+        "payment_unreachable-e5": "e00f534bdee2dbebbd45cb761dda767bd2fb5849f272edf4ad098e68d1e1b25b"
+      },
+      "analysis": {
+        "scope": "trace",
+        "selection": {
+          "type": "workflow",
+          "workflow": [
+            {
+              "contains": {
+                "service": [
+                  "checkout"
+                ],
+                "name": [
+                  "oteldemo.CheckoutService/PlaceOrder"
+                ]
+              }
+            }
+          ],
+          "symptom": [],
+          "slot_attribute": null
+        },
+        "representation": "K1",
+        "required_repeats": 5
+      },
+      "policies": {
+        "baseline": {
+          "rules": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "policy": {
+          "rules": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "change": {
+          "added": [],
+          "removed": [],
+          "baseline_rules_intact": true
+        }
+      },
+      "coverage": {
+        "scenarios": 3,
+        "failure_classes": 3,
+        "captures": 15,
+        "observations": {
+          "healthy": 100,
+          "payment_failure": 100,
+          "payment_unreachable": 100
+        },
+        "comparisons": 3,
+        "blocking_comparisons": 3,
+        "blocking_distinct_at_baseline": 3,
+        "blocking_regressions": 0,
+        "blocking_persistent": 0,
+        "blocking_unevaluable": 0
+      },
+      "screen": {
+        "baseline": {
+          "healthy": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_failure": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_unreachable": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ]
+        },
+        "policy": {
+          "healthy": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_failure": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ],
+          "payment_unreachable": [
+            "ok",
+            [],
+            [
+              20,
+              20,
+              20,
+              20,
+              20
+            ]
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "left": "healthy",
+          "right": "payment_failure",
+          "type": "detection",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 0,
+            "kept_entries": [
+              29,
+              39
+            ]
+          }
+        },
+        {
+          "left": "healthy",
+          "right": "payment_unreachable",
+          "type": "detection",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 0,
+            "kept_entries": [
+              27,
+              39
+            ]
+          }
+        },
+        {
+          "left": "payment_failure",
+          "right": "payment_unreachable",
+          "type": "discrimination",
+          "verdict": "unaffected",
+          "baseline_distinct": true,
+          "candidate_distinct": true,
+          "separating_vectors": {
+            "baseline": 2,
+            "candidate": 2,
+            "lost": 0,
+            "kept_entries": [
+              27,
+              29
+            ]
+          }
+        }
+      ],
+      "repair": null
+    },
+    "harmless_change_on_corpus_with_warmup": {
+      "mode": "check",
+      "exit_code": 3,
+      "exit_name": "insufficient_evidence",
+      "corpus": {
+        "id": "otel-demo-checkout-slice",
+        "sensitivity": "public",
+        "captures": 18,
+        "scenarios": 3,
+        "failure_classes": 3
+      },
+      "capture_digests": {
+        "healthy-e1": "9c70c77c4d2a4e56f8ffeed11c622ab4420f499c1ab2bca5f2ff3f85350506da",
+        "healthy-e2": "26b22c9abb53caa643788956b812ac096e08de77ac46a68626a83de1390af8c8",
+        "healthy-e3": "0bae9159d9d347da3e310439986134e5a60fa20afa3da7f9abc927c116a7bf9a",
+        "healthy-e4": "82cdc5eff894d164863cfe6a15a4324e262d00de9915d6ae551d9e6596cbcbd6",
+        "healthy-e5": "1656c112c4f3fb88899cc3728193e10c47dff8a7c1300d757f6d5416d05c6358",
+        "healthy-warmup": "d424b22803891c0415c8278b7adba51bc24f57d152fe66e4d17baf6f4cf8183b",
+        "payment_failure-e1": "79f4bb2488b05cec17432cdb4bb1e96385e76390be8ad78599ea68f3847b7836",
+        "payment_failure-e2": "c36b6f36819cfcd81ba428567dd9481962baecbef754e54fc8584d5fd68adb6f",
+        "payment_failure-e3": "ff8f92c943928113c01641c3e4cdc67bbb0029d63e22101ecd5559f4fe1500e1",
+        "payment_failure-e4": "6c7519a2f250d2adaab4d0584e2bcfd6ecd7d802aa8b8ce8e8df3395a6c13096",
+        "payment_failure-e5": "e23906c83b80e8165568b7cecc1b2d29ad353a4f662b4045eb51ef221e696635",
+        "payment_failure-warmup": "021c604434d21f3c3f732120b6e4b53b121dcc51a45b44272207ac9714685c78",
+        "payment_unreachable-e1": "050419616261b2ab227b1ddda736f01e69cc4824b976ad21e6738e02428dcf70",
+        "payment_unreachable-e2": "eee25c1bdc006febaafe83fd3a7f38aaed9656bab083ab08024d9ccb09ff2b86",
+        "payment_unreachable-e3": "12af5480fa6ca24c929a1aad0873981d3577b791c45b59bdb657d69a22d443f8",
+        "payment_unreachable-e4": "22007c37b226e3d17b297fe30c3158f45186aa375c914eb29809f68a1d9f96cd",
+        "payment_unreachable-e5": "e00f534bdee2dbebbd45cb761dda767bd2fb5849f272edf4ad098e68d1e1b25b",
+        "payment_unreachable-warmup": "98ba58c1fdb8e3ce4ea9d4ce024da8629d82b6749e7eeb4b6251bce78daf9e22"
+      },
+      "analysis": {
+        "scope": "trace",
+        "selection": {
+          "type": "workflow",
+          "workflow": [
+            {
+              "contains": {
+                "service": [
+                  "checkout"
+                ],
+                "name": [
+                  "oteldemo.CheckoutService/PlaceOrder"
+                ]
+              }
+            }
+          ],
+          "symptom": [],
+          "slot_attribute": null
+        },
+        "representation": "K1",
+        "required_repeats": 5
+      },
+      "policies": {
+        "baseline": {
+          "rules": 0,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        "candidate": {
+          "rules": 1,
+          "sha256": "d359c4ab35fddea7d7e27c096b54f483f3c9c66063aef51e0e3dab0090953702"
+        },
+        "change": {
+          "added": [
+            {
+              "id": "drop-payment",
+              "kind": "drop_spans",
+              "when": {
+                "service": [
+                  "payment"
+                ]
+              }
+            }
+          ],
+          "removed": [],
+          "baseline_rules_intact": true
+        }
+      },
+      "coverage": {
+        "scenarios": 3,
+        "failure_classes": 3,
+        "captures": 18,
+        "observations": {
+          "healthy": 103,
+          "payment_failure": 103,
+          "payment_unreachable": 103
+        },
+        "comparisons": 3,
+        "blocking_comparisons": 3,
+        "blocking_distinct_at_baseline": 0,
+        "blocking_regressions": 0,
+        "blocking_persistent": 0,
+        "blocking_unevaluable": 3
+      },
+      "screen": {
+        "baseline": {
+          "healthy": [
+            "insufficient",
+            [
+              "unstable"
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              3
+            ]
+          ],
+          "payment_failure": [
+            "insufficient",
+            [
+              "unstable"
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              3
+            ]
+          ],
+          "payment_unreachable": [
+            "insufficient",
+            [
+              "unstable"
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              3
+            ]
+          ]
+        },
+        "candidate": {
+          "healthy": [
+            "insufficient",
+            [
+              "unstable"
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              3
+            ]
+          ],
+          "payment_failure": [
+            "insufficient",
+            [
+              "unstable"
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              3
+            ]
+          ],
+          "payment_unreachable": [
+            "insufficient",
+            [
+              "unstable"
+            ],
+            [
+              20,
+              20,
+              20,
+              20,
+              20,
+              3
+            ]
+          ]
+        }
+      },
+      "comparisons": [
+        {
+          "left": "healthy",
+          "right": "payment_failure",
+          "type": "detection",
+          "verdict": "unevaluable",
+          "baseline_distinct": null,
+          "candidate_distinct": null
+        },
+        {
+          "left": "healthy",
+          "right": "payment_unreachable",
+          "type": "detection",
+          "verdict": "unevaluable",
+          "baseline_distinct": null,
+          "candidate_distinct": null
+        },
+        {
+          "left": "payment_failure",
+          "right": "payment_unreachable",
+          "type": "discrimination",
+          "verdict": "unevaluable",
+          "baseline_distinct": null,
+          "candidate_distinct": null
+        }
+      ],
+      "repair": null
+    }
+  },
+  "all_as_expected": true
+}

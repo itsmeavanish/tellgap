@@ -208,9 +208,9 @@ def to_markdown(result: dict[str, Any]) -> str:
                 fraction = entry["collision_fraction"]
                 lines.append("")
                 lines.append(
-                    f"{_percent(fraction['left'], entry['left_observations'])} of `{entry['left']}` observations and "
-                    f"{_percent(fraction['right'], entry['right_observations'])} of `{entry['right']}` observations "
-                    "are now indistinguishable from the other class."
+                    f"Under the candidate, {_share(fraction['left'], entry['left_observations'])} of "
+                    f"`{entry['left']}` and {_share(fraction['right'], entry['right_observations'])} of "
+                    f"`{entry['right']}` are indistinguishable from the other class."
                 )
             lines.append("")
     repair = result.get("repair")
@@ -247,10 +247,16 @@ def _capitalise(label: str) -> str:
     return label[:1].upper() + label[1:]
 
 
-def _percent(fraction: float | None, total: int) -> str:
+def _share(fraction: float | None, total: int) -> str:
+    """'all 100 observations', 'none of the 100 observations', or '67 of the 100 observations (67%)'."""
     if fraction is None:
-        return "none" if total == 0 else "an unknown share"
-    return f"{fraction:.0%}" if fraction not in (0.0, 1.0) else ("all" if fraction else "none")
+        return "an unknown share of the observations" if total else "no observations"
+    count = round(fraction * total)
+    if count == total:
+        return f"all {total} observations"
+    if count == 0:
+        return f"none of the {total} observations"
+    return f"{count} of the {total} observations ({fraction:.0%})"
 
 
 __all__ = [

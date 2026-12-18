@@ -9,6 +9,18 @@
           "health"
         ]
       }
+    },
+    {
+      "id": "drop-provider-call",
+      "kind": "drop_spans",
+      "when": {
+        "service": [
+          "payment"
+        ],
+        "name": [
+          "provider-call"
+        ]
+      }
     }
   ]
 }

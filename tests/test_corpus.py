@@ -16,6 +16,8 @@ from tellgap.documents import load_document
 from tellgap.fixtures.toy_checkout import manifest, write_corpus
 
 PAYMENT = Path("payment_failure") / "payment_failure-run-1"
+#: Built with chr() so the test reads the same whatever the file's escaping rules.
+BACKSLASH = chr(92)
 
 
 def fresh(tmp_path: Path, variant: str = "stable") -> Path:
@@ -168,7 +170,11 @@ def valid() -> dict:
         (lambda m: m["ground_truth"].update(outcomes={"attempted": 1, "succeeded": 2, "failed": 0}), "succeeded"),
         (lambda m: m["capture"].update(format="protobuf"), "capture.format"),
         (lambda m: m["capture"].update(path="../elsewhere.json"), "must stay inside"),
+        (lambda m: m["capture"].update(path=".." + BACKSLASH + "elsewhere.json"), "must stay inside"),
+        (lambda m: m["capture"].update(path="/etc/passwd"), "must stay inside"),
         (lambda m: m["capture"].update(path="C:/telemetry.json"), "must stay inside"),
+        (lambda m: m["capture"].update(path="C:telemetry.json"), "must stay inside"),
+        (lambda m: m["capture"].update(path=BACKSLASH * 2 + "server" + BACKSLASH + "share.json"), "must stay inside"),
         (lambda m: m["capture"].update(sha256="abc"), "sha256"),
         (lambda m: m["capture"].update(window={"start": "2026-01-01T00:00:00Z"}), "window.end"),
         (lambda m: m["quality"].update(expected_operations=-1), "expected_operations"),

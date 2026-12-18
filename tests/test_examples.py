@@ -29,7 +29,15 @@ def test_examples_regenerate_byte_for_byte(tmp_path, variant, executions):
 
 def test_policies_regenerate_byte_for_byte(tmp_path):
     write_policies(tmp_path)
-    assert files(tmp_path) == files(EXAMPLES / "policies")
+    generated = {f"policies/{name}": data for name, data in files(tmp_path).items()}
+    assert generated == {name: data for name, data in files(EXAMPLES).items() if name in generated}
+
+
+def test_collector_policy_is_the_file_this_repository_edits_by_hand():
+    # It is deliberately not generator output: a pull request changes it and the
+    # repository's own telemetry check judges the change.
+    assert "collector.json" not in POLICIES
+    assert load_policy(load_document(EXAMPLES / "policies" / "collector.json")).rules
 
 
 def test_examples_use_lf_line_endings():

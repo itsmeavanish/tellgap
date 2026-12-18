@@ -113,7 +113,9 @@ def test_a_breaking_change_produces_the_witness_the_summary_and_exit_code_1(mach
     completed = machine.run("Compare the candidate against the baseline")
     assert completed.returncode == 0, completed.stderr.decode()
     outputs = machine.outputs()
-    assert outputs["exit-code"] == "1"
+    captured = Path(machine.values["runner.temp"], "tellgap-report", "output.txt")
+    detail = captured.read_text(encoding="utf-8") if captured.exists() else completed.stderr.decode()
+    assert outputs["exit-code"] == "1", detail
     report = json.loads(Path(outputs["report"]).read_text(encoding="utf-8"))
     assert report["exit_code"] == 1 and report["repair"]["restored"][0]["id"] == "drop-provider-call"
     assert report["repair"]["cost_mode"] == "volume"

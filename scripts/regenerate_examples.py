@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from tellgap.fixtures.toy_checkout import write_corpus, write_policies  # noqa: E402
+from tellgap.fixtures.toy_checkout import POLICIES, write_corpus, write_policies  # noqa: E402
 
 EXAMPLES = ROOT / "examples"
 PARTS = ("corpus", "corpus-unstable", "corpus-incomplete", "policies")
@@ -30,13 +30,21 @@ def generate(target: Path) -> None:
 
 
 def files(root: Path) -> dict[str, bytes]:
-    """The generated parts only; anything else in examples/ (such as a README) is not the generator's."""
-    return {
+    """The generated files only.
+
+    Everything else in examples/ is not the generator's: the README, and
+    policies/collector.json, which this repository keeps and edits by hand so
+    that its own check has a telemetry change to judge.
+    """
+    generated = {
         f"{part}/{path.relative_to(root / part).as_posix()}": path.read_bytes()
         for part in PARTS
+        if part != "policies"
         for path in sorted((root / part).rglob("*"))
         if path.is_file()
     }
+    generated.update({"policies/" + name: (root / "policies" / name).read_bytes() for name in POLICIES})
+    return generated
 
 
 def main(argv=None) -> int:

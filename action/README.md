@@ -95,6 +95,7 @@ permissions; an override that anyone can apply is not an override.
 ## Status
 
 The shell steps are run locally by `tests/test_action.py` with GitHub's
-expressions filled in. The `uses:` steps and GitHub's own evaluation of the
-expressions are first exercised by this repository's dogfood pull request; see
-`docs/limitations.md`.
+expressions filled in. The whole action has run on GitHub once, on this
+repository's [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1):
+a breaking change failed the job with a witness, and the suggested restoration
+passed it. What that does not cover is listed in `docs/limitations.md`.

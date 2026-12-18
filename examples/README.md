@@ -15,7 +15,7 @@ policies/            the policies below
 | Policy | Change | Result on `corpus/` |
 | --- | --- | --- |
 | `baseline.json` | Drops health probes | The reference point |
-| `collector.json` | Starts as the baseline | The file this repository edits by hand and its own check watches. Not generator output |
+| `collector.json` | The baseline plus `drop-email` | The file this repository edits by hand and its own check watches. Not generator output. [Pull request #1](https://github.com/itsmeavanish/tellgap/pull/1) changed it twice: once to break a distinction, once to restore it |
 | `drop-email.json` | Also drops the receipt email | Exit 0, unaffected: nothing compared is lost |
 | `mask-provider-status.json` | Masks `http.status_code` on the provider call | Exit 0, unaffected: masking is relabelling, not loss, for evidence that does not read the value |
 | `drop-provider-call.json` | Drops the payment provider call | Exit 1: a declined card and an unreachable provider now look the same. Repair: give back that one rule |

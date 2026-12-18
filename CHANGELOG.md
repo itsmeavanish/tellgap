@@ -38,6 +38,18 @@ entries say what became true rather than when it was due.
 - The restoration search no longer assumes that giving back more rules keeps a
   repaired pair apart. That is false for count-based evidence; see
   [ADR 0013](docs/decisions/0013-restoration-not-monotone.md).
+- A Windows-style absolute path in a manifest's `capture.path` passed
+  validation on Linux. Found by the first CI run on GitHub; both path flavours
+  are now checked on every platform.
+- The action checked the base commit out into the runner's temp directory,
+  which `actions/checkout` refuses. Found by the action's first run on GitHub;
+  it now uses `.tellgap-base/` inside the workspace.
+
+### Exercised
+
+- The action ran on GitHub on [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1):
+  a breaking telemetry change failed the job with a witness; the suggested
+  restoration passed it.
 
 ### Not yet
 

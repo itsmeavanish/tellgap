@@ -58,5 +58,9 @@ The repository judges its own telemetry change. A pull request that edits
 2. The suggested restoration is applied on the same branch. The job passes.
 3. The pull request is merged with a change that keeps every pair apart.
 
-That history, on this repository, is the demonstration that the action works on
-GitHub, not only in `tests/test_action.py`.
+Done, once: [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1).
+The check rejected the change
+([run](https://github.com/itsmeavanish/tellgap/actions/runs/50382563562)), the
+suggested restoration was applied, and the check passed
+([run](https://github.com/itsmeavanish/tellgap/actions/runs/50383015289)). The
+pull request was merged on 2026-12-19.

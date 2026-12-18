@@ -133,8 +133,9 @@ whenever a pull request touches the examples.
 | The examples show what the docs say | Tests on the committed examples, which regenerate byte for byte from the generator |
 | Cost on synthetic corpora | [docs/benchmark.md](docs/benchmark.md): 25,000 traces load in 12.6 s and evaluate in 3.9 s |
 | **The five demonstration cases on a real workload** | **Not done.** A capture from the OpenTelemetry Demo is in progress. The v0.1.0 acceptance criteria in `docs/design.md` section 22 are not met without it |
-| **Agreement with the Collector** | **Not verified.** TellGap evaluates its own policy representation; conformance against a pinned Collector has not been run |
-| **The GitHub Action on GitHub** | **Not yet run** at the time of this commit. It is first exercised by this repository's own dogfood pull request |
+| **Agreement with the Collector** | **Not verified.** TellGap evaluates its own policy representation. The run that would verify it is specified in [conformance/README.md](conformance/README.md) and has not been made |
+| The GitHub Action on GitHub | [Pull request #1](https://github.com/itsmeavanish/tellgap/pull/1): the check rejected a breaking change with a witness ([run](https://github.com/itsmeavanish/tellgap/actions/runs/50382563562)) and passed after the suggested restoration ([run](https://github.com/itsmeavanish/tellgap/actions/runs/50383015289)) |
+| CI on Linux, Python 3.12 and 3.13 | Green on the same pull request. The first run on GitHub found a Windows-only path check and a checkout path the action could not use; both are fixed |
 | **The research track** | **Not implemented.** Estimand and pre-registration are recorded in [docs/decisions/0007](docs/decisions/0007-research-estimand.md) and [experiments/](experiments/) |
 
 Everything else a reader should know before relying on TellGap is in
@@ -151,6 +152,7 @@ Everything else a reader should know before relying on TellGap is in
 | `benchmarks/` | Measured figures, reproducible |
 | `docs/` | [Contracts](docs/contracts.md), [limitations](docs/limitations.md), [benchmark](docs/benchmark.md), [demo storyboard](docs/demo.md), [decision records](docs/decisions/) |
 | `experiments/` | The research track: estimand and pre-registration, no code yet |
+| `conformance/` | The planned run against a pinned Collector: what would be compared and why it has not been made |
 | `reference/` | The original prototype, unchanged, kept as the reference mode |
 
 ## Development

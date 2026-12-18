@@ -79,12 +79,19 @@ The distributional analysis (overlap estimators, heterogeneity screen,
 bootstrap, Holm correction, calibration) exists as decisions and a
 pre-registration, not code. Nothing in the gate depends on it.
 
-## The GitHub Action has not run on GitHub
+## The GitHub Action has run once, on this repository
 
-`action/` is written and its exit-code mapping is tested through
-`tellgap enforce`, but the composite workflow itself is first exercised by this
-repository's own dogfood pull request. Pinning, base-commit checkout and redaction
-should be treated as unverified until that run exists.
+The action ran end to end on [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1):
+it rejected a breaking telemetry change with a witness
+([run](https://github.com/itsmeavanish/tellgap/actions/runs/50382563562)) and
+passed after the suggested restoration
+([run](https://github.com/itsmeavanish/tellgap/actions/runs/50383015289)). That
+first run also showed that `actions/checkout` refuses a path outside the
+workspace, which no local test could.
+
+Not yet exercised on GitHub: a public repository, where evidence keys are
+redacted automatically (tested locally only); `base-sha` on events other than
+`pull_request`; `verify-with`; and any repository other than this one.
 
 ## Names
 

@@ -1,0 +1,178 @@
+name: TellGap telemetry check
+description: >-
+  Fails when a telemetry change would make two recorded failures impossible to
+  tell apart. A pass means no collision on the evaluated corpus. A fail is a
+  reproducible witness.
+author: Avanish Upadhyay
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  corpus:
+    description: Directory of the labelled capture corpus, relative to the workspace.
+    required: true
+  baseline-policy:
+    description: Path of the baseline policy inside the base commit.
+    required: true
+  candidate-policy:
+    description: Path of the candidate policy inside the workspace (the pull request).
+    required: true
+  analysis:
+    description: Path of the analysis configuration inside the workspace. Defaults to CORPUS/analysis.json, else to the built-in defaults.
+    default: ""
+  base-sha:
+    description: Full commit SHA to take the baseline from. Required on events that are not pull_request.
+    default: ""
+  python-version:
+    description: Python version to install tellgap with.
+    default: "3.12"
+  cost-mode:
+    description: uniform (rules given back) or volume (telemetry values returned).
+    default: uniform
+  max-units:
+    description: Enumerate restoration subsets up to this many candidate rules.
+    default: "16"
+  max-evaluations:
+    description: Stop the restoration search after this many subsets.
+    default: "20000"
+  verify-with:
+    description: Optional directory of a separate capture set to check a suggested restoration on.
+    default: ""
+  on-insufficient:
+    description: What a tellgap exit code 3 does to the job. warn or fail.
+    default: warn
+  redact:
+    description: >-
+      Replace evidence keys in the report with key-N names. auto redacts unless
+      the repository is private; true and false force it.
+    default: auto
+  artifact-name:
+    description: Name of the uploaded report artifact.
+    default: tellgap-report
+  artifact-retention-days:
+    description: Days to keep the report artifact. Never more than 90.
+    default: "14"
+
+outputs:
+  exit-code:
+    description: The code tellgap itself returned (0, 1, 2 or 3).
+    value: ${{ steps.compare.outputs.exit-code }}
+  outcome:
+    description: pass, fail, warn or input_error after enforcement.
+    value: ${{ steps.enforce.outputs.outcome }}
+  report:
+    description: Path of the JSON result.
+    value: ${{ steps.compare.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Resolve the base commit
+      id: base
+      shell: bash
+      env:
+        BASE_SHA: ${{ inputs.base-sha }}
+        PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        RETENTION_DAYS: ${{ inputs.artifact-retention-days }}
+      run: |
+        if [ "$RETENTION_DAYS" -gt 90 ]; then
+          echo "::error::artifact-retention-days must be 90 or fewer; reports can carry evidence keys."
+          exit 2
+        fi
+        if [ -n "$PR_BASE_SHA" ]; then
+          sha="$PR_BASE_SHA"
+        elif [ -n "$BASE_SHA" ]; then
+          sha="$BASE_SHA"
+        else
+          echo "::error::tellgap needs the base commit. Run on pull_request events or set base-sha."
+          exit 2
+        fi
+        echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+    - name: Check out the base commit (the baseline policy only)
+      uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      with:
+        ref: ${{ steps.base.outputs.sha }}
+        path: ${{ runner.temp }}/tellgap-base
+        sparse-checkout: ${{ inputs.baseline-policy }}
+        sparse-checkout-cone-mode: false
+        persist-credentials: false
+
+    - name: Set up Python
+      uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    - name: Install tellgap
+      shell: bash
+      run: python -m pip install --disable-pip-version-check "${{ github.action_path }}/.."
+
+    - name: Compare the candidate against the baseline
+      id: compare
+      shell: bash
+      env:
+        CORPUS: ${{ inputs.corpus }}
+        BASELINE_POLICY: ${{ inputs.baseline-policy }}
+        CANDIDATE_POLICY: ${{ inputs.candidate-policy }}
+        ANALYSIS: ${{ inputs.analysis }}
+        VERIFY_WITH: ${{ inputs.verify-with }}
+        COST_MODE: ${{ inputs.cost-mode }}
+        MAX_UNITS: ${{ inputs.max-units }}
+        MAX_EVALUATIONS: ${{ inputs.max-evaluations }}
+        REDACT: ${{ inputs.redact }}
+        REPOSITORY_PRIVATE: ${{ github.event.repository.private }}
+        REPORT_DIR: ${{ runner.temp }}/tellgap-report
+      run: |
+        mkdir -p "$REPORT_DIR"
+        args=()
+        [ -n "$ANALYSIS" ] && args+=(--analysis "$ANALYSIS")
+        [ -n "$VERIFY_WITH" ] && args+=(--verify-with "$VERIFY_WITH")
+        if [ "$REDACT" = true ] || { [ "$REDACT" = auto ] && [ "$REPOSITORY_PRIVATE" != true ]; }; then
+          args+=(--redact)
+        fi
+        set +e
+        tellgap check "$CORPUS" \
+          --base "$RUNNER_TEMP/tellgap-base/$BASELINE_POLICY" \
+          --candidate "$CANDIDATE_POLICY" \
+          --cost-mode "$COST_MODE" --max-units "$MAX_UNITS" --max-evaluations "$MAX_EVALUATIONS" \
+          --json "$REPORT_DIR/report.json" --markdown "$REPORT_DIR/summary.md" \
+          --summary "$GITHUB_STEP_SUMMARY" "${args[@]}" > "$REPORT_DIR/output.txt" 2>&1
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        echo "report=$REPORT_DIR/report.json" >> "$GITHUB_OUTPUT"
+        {
+          echo ""
+          echo "<details><summary>Full TellGap output</summary>"
+          echo ""
+          echo '```'
+          cat "$REPORT_DIR/output.txt"
+          echo '```'
+          echo "</details>"
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Apply enforcement
+      id: enforce
+      shell: bash
+      env:
+        CODE: ${{ steps.compare.outputs.exit-code }}
+        ON_INSUFFICIENT: ${{ inputs.on-insufficient }}
+      run: |
+        # GitHub runs shell steps with -e; a failing mapping must still be recorded.
+        set +e
+        output="$(tellgap enforce --exit-code "$CODE" --on-insufficient "$ON_INSUFFICIENT" --message 'See the job summary.')"
+        code=$?
+        set -e
+        printf '%s\n' "$output"
+        echo "outcome=$(printf '%s\n' "$output" | tail -n 1 | sed 's/^outcome=//')" >> "$GITHUB_OUTPUT"
+        exit "$code"
+
+    - name: Upload the report
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      with:
+        name: ${{ inputs.artifact-name }}
+        path: ${{ runner.temp }}/tellgap-report
+        retention-days: ${{ inputs.artifact-retention-days }}
+        if-no-files-found: ignore

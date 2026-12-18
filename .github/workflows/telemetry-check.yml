@@ -1,0 +1,36 @@
+name: Telemetry check
+
+# The repository's own telemetry change, judged by its own action.
+# `examples/policies/collector.json` is the policy file a real repository would
+# keep beside its Collector configuration. A pull request that edits it is a
+# telemetry change; TellGap compares the base commit's file with the head's.
+
+on:
+  pull_request:
+    paths:
+      - "examples/policies/**"
+      - "examples/corpus*/**"
+      - "action/**"
+      - ".github/workflows/telemetry-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  telemetry:
+    name: TellGap
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: TellGap telemetry check
+        uses: ./action
+        with:
+          corpus: examples/corpus
+          baseline-policy: examples/policies/collector.json
+          candidate-policy: examples/policies/collector.json
+          cost-mode: volume
+          on-insufficient: fail

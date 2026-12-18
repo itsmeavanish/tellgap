@@ -11,14 +11,11 @@
       }
     },
     {
-      "id": "drop-provider-call",
+      "id": "drop-email",
       "kind": "drop_spans",
       "when": {
         "service": [
-          "payment"
-        ],
-        "name": [
-          "provider-call"
+          "email"
         ]
       }
     }

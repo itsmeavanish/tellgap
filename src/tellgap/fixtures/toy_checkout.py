@@ -101,13 +101,8 @@ OVERLAPPING_DROPS: dict[str, Any] = {
     ],
 }
 
-#: The file a repository keeps next to its telemetry configuration. Equal to the baseline
-#: so that a pull request can change it and the repository's own check can judge the change.
-COLLECTOR = {"schema_version": "1.0", "rules": list(BASELINE["rules"])}
-
 POLICIES = {
     "baseline.json": BASELINE,
-    "collector.json": COLLECTOR,
     "drop-provider-call.json": DROP_PROVIDER_CALL,
     "drop-provider-and-retries.json": DROP_PROVIDER_AND_RETRIES,
     "drop-email.json": DROP_EMAIL,

@@ -9,6 +9,15 @@
           "health"
         ]
       }
+    },
+    {
+      "id": "drop-email",
+      "kind": "drop_spans",
+      "when": {
+        "service": [
+          "email"
+        ]
+      }
     }
   ]
 }

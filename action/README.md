@@ -27,8 +27,8 @@ jobs:
 1. Resolves the base commit: `github.event.pull_request.base.sha` on pull
    requests, otherwise the `base-sha` input. It never compares against a moving
    branch name.
-2. Checks out that commit, sparsely, for the baseline policy only, without
-   keeping credentials.
+2. Checks out that commit into `.tellgap-base/` inside the workspace, sparsely,
+   for the baseline policy only, without keeping credentials.
 3. Installs TellGap from the action's own repository checkout, so the action and
    the tool are always the same version.
 4. Runs `tellgap check` and writes the Markdown summary to the job summary, the

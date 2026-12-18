@@ -15,7 +15,7 @@ policies/            the policies below
 | Policy | Change | Result on `corpus/` |
 | --- | --- | --- |
 | `baseline.json` | Drops health probes | The reference point |
-| `collector.json` | Same as the baseline | The file this repository's own check watches |
+| `collector.json` | Starts as the baseline | The file this repository edits by hand and its own check watches. Not generator output |
 | `drop-email.json` | Also drops the receipt email | Exit 0, unaffected: nothing compared is lost |
 | `mask-provider-status.json` | Masks `http.status_code` on the provider call | Exit 0, unaffected: masking is relabelling, not loss, for evidence that does not read the value |
 | `drop-provider-call.json` | Drops the payment provider call | Exit 1: a declined card and an unreachable provider now look the same. Repair: give back that one rule |
@@ -30,6 +30,7 @@ tellgap check examples/corpus \
   --candidate examples/policies/drop-provider-and-retries.json
 ```
 
+Everything except `README.md` and `policies/collector.json` is the generator's output.
 Regenerate after changing the generator, and check that the committed files match:
 
 ```bash

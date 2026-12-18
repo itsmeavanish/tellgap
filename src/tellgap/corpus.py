@@ -10,7 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 from dataclasses import dataclass
-from pathlib import Path
+from pathlib import Path, PurePosixPath, PureWindowsPath
 from typing import Any, Mapping
 
 from .documents import DocumentError, load_document
@@ -77,6 +77,22 @@ def _boolean(container: Mapping[str, Any], key: str, where: str) -> bool:
     return value
 
 
+def _stays_inside(path: str) -> bool:
+    """A relative path under either naming convention: no root, no drive, no parent step.
+
+    Both are checked whatever the current platform is, so a manifest means the
+    same thing on every machine.
+    """
+    windows, posix = PureWindowsPath(path), PurePosixPath(path)
+    return not (
+        windows.is_absolute()
+        or posix.is_absolute()
+        or windows.drive
+        or ".." in windows.parts
+        or ".." in posix.parts
+    )
+
+
 def validate_manifest(manifest: Any, where: str) -> None:
     """Raise :class:`CorpusError` unless the manifest is a complete, consistent v1 manifest."""
     m = _object(manifest, where)
@@ -122,7 +138,7 @@ def validate_manifest(manifest: Any, where: str) -> None:
     capture = _object(m["capture"], f"{where}.capture")
     _string(capture, "format", f"{where}.capture", FORMATS)
     path = _string(capture, "path", f"{where}.capture")
-    if Path(path).is_absolute() or ".." in Path(path).parts:
+    if not _stays_inside(path):
         raise CorpusError(f"{where}.capture.path: must stay inside the capture directory")
     digest = capture.get("sha256")
     if digest is not None and (not isinstance(digest, str) or len(digest) != 64):

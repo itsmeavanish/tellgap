@@ -1,8 +1,9 @@
 """The action's shell steps, run locally with the GitHub expressions filled in.
 
-The `uses:` steps (checkout, setup-python, upload-artifact) cannot run here.
-Every `run:` step can, and does: the base resolution, the comparison and the
-enforcement, against the committed example.
+The `uses:` steps (checkout, setup-python, upload-artifact) cannot run here;
+the first real run taught a lesson they hide, that checkout refuses a path
+outside the workspace. Every `run:` step can run here, and does: the base
+resolution, the comparison and the enforcement, against the committed example.
 """
 from __future__ import annotations
 
@@ -16,6 +17,9 @@ from pathlib import Path
 
 import pytest
 import yaml
+
+from tellgap.documents import dump_json
+from tellgap.fixtures.toy_checkout import POLICIES
 
 if not shutil.which("bash"):
     pytest.skip("the action's steps need bash", allow_module_level=True)
@@ -41,7 +45,11 @@ class Machine:
 
     def __init__(self, tmp_path: Path, values: dict[str, str]):
         self.root = tmp_path
-        self.values = {**values, "runner.temp": (tmp_path / "runner-temp").as_posix()}
+        self.values = {
+            **values,
+            "runner.temp": (tmp_path / "runner-temp").as_posix(),
+            "github.workspace": (tmp_path / "workspace").as_posix(),
+        }
         (tmp_path / "runner-temp").mkdir(exist_ok=True)
         self.output = tmp_path / "github-output.txt"
         self.summary = tmp_path / "step-summary.md"
@@ -53,8 +61,10 @@ class Machine:
         environment = dict(os.environ)
         environment.update({key: render(value, self.values) for key, value in step.get("env", {}).items()})
         environment.update(env)
-        # Default variables the runner provides to every step.
-        environment.setdefault("RUNNER_TEMP", self.values["runner.temp"])
+        # Default variables the runner provides to every step. Set, not defaulted:
+        # on a real runner they already exist and point at the real machine.
+        environment["RUNNER_TEMP"] = self.values["runner.temp"]
+        environment["GITHUB_WORKSPACE"] = self.values["github.workspace"]
         environment["GITHUB_OUTPUT"] = self.output.as_posix()
         environment["GITHUB_STEP_SUMMARY"] = self.summary.as_posix()
         environment["PATH"] = str(Path(sys.executable).parent) + os.pathsep + environment["PATH"]
@@ -69,9 +79,11 @@ class Machine:
 
 @pytest.fixture
 def machine(tmp_path: Path) -> Machine:
-    base = tmp_path / "runner-temp" / "tellgap-base" / "examples" / "policies"
+    # What the base commit would hold: the baseline policy. Written here rather than
+    # copied from the working tree, whose collector.json a dogfood pull request changes.
+    base = tmp_path / "workspace" / ".tellgap-base" / "examples" / "policies"
     base.mkdir(parents=True)
-    shutil.copy(ROOT / "examples" / "policies" / "collector.json", base / "collector.json")
+    (base / "collector.json").write_bytes(dump_json(POLICIES["baseline.json"]).encode("utf-8"))
     return Machine(
         tmp_path,
         {
@@ -113,7 +125,9 @@ def test_a_breaking_change_produces_the_witness_the_summary_and_exit_code_1(mach
     completed = machine.run("Compare the candidate against the baseline")
     assert completed.returncode == 0, completed.stderr.decode()
     outputs = machine.outputs()
-    assert outputs["exit-code"] == "1"
+    captured = Path(machine.values["runner.temp"], "tellgap-report", "output.txt")
+    detail = captured.read_text(encoding="utf-8") if captured.exists() else completed.stderr.decode()
+    assert outputs["exit-code"] == "1", detail
     report = json.loads(Path(outputs["report"]).read_text(encoding="utf-8"))
     assert report["exit_code"] == 1 and report["repair"]["restored"][0]["id"] == "drop-provider-call"
     assert report["repair"]["cost_mode"] == "volume"

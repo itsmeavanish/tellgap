@@ -228,3 +228,53 @@ def test_the_installed_entry_point_returns_the_exit_code(tmp_path):
     )
     assert completed.returncode == 1, completed.stderr
     assert completed.stderr == "" and "regression_found" in completed.stdout
+
+
+def test_a_rule_matching_a_non_string_attribute_is_flagged(capsys, tmp_path):
+    from tellgap.fixtures.toy_checkout import manifest
+
+    def write(scenario, status):
+        """One capture of two traces whose only attribute is an integer."""
+        directory = tmp_path / "typed" / scenario / "run-1"
+        directory.mkdir(parents=True)
+        spans = [
+            {
+                "traceId": f"{index + 1:032x}",
+                "spanId": f"{index + 1:016x}",
+                "parentSpanId": "",
+                "name": "checkout",
+                "kind": 1,
+                "status": {"code": status},
+                "attributes": [{"key": "attempt", "value": {"intValue": 1}}],
+            }
+            for index in range(2)
+        ]
+        resource = {"attributes": [{"key": "service.name", "value": {"stringValue": "payment"}}]}
+        document = {"resourceSpans": [{"resource": resource, "scopeSpans": [{"spans": spans}]}]}
+        (directory / "spans.json").write_text(json.dumps(document), encoding="utf-8")
+        entry = manifest("payment_failure", "run-1", None, 2)
+        entry["identity"].update(corpus_id="typed", capture_id=scenario, scenario_id=scenario, failure_class=scenario)
+        (directory / "manifest.json").write_text(json.dumps(entry), encoding="utf-8")
+
+    write("card", 2)
+    write("down", 1)
+    (tmp_path / "typed" / "corpus.json").write_text(
+        json.dumps({"captures": ["card/run-1", "down/run-1"]}), encoding="utf-8"
+    )
+    candidate = tmp_path / "candidate.json"
+    candidate.write_text(
+        json.dumps({"rules": [{"id": "d", "kind": "drop_spans", "when": {"attributes": {"attempt": "1"}}}]}),
+        encoding="utf-8",
+    )
+    arguments = ["check", str(tmp_path / "typed"), "--base", policy("baseline.json"), "--candidate", str(candidate)]
+    assert cli.main([*arguments, "--json", "-"]) == 1
+    result = json.loads(capsys.readouterr().out)
+    notes = result["conformance"]["notes"]
+    assert [(n["policy"], n["rule"], n["attribute"], n["spans_with_non_string_value"]) for n in notes] == [
+        ("candidate", "d", "attempt", 4)
+    ]
+    assert "cannot hide one" in result["conformance"]["statement"]
+    assert cli.main([*arguments, "--markdown", "-"]) == 1
+    assert "**Conformance note.**" in capsys.readouterr().out
+    # The committed examples hold only string attributes, so they carry no note.
+    assert "conformance" not in run_json(capsys)

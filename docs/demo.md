@@ -40,8 +40,9 @@ Everything above, then:
 ## Beats that are not available yet
 
 - **A real Collector edit.** Beats 2 to 4 use `examples/policies/collector.json`,
-  TellGap's representation of the change. Showing a real `otelcol` config being
-  edited needs the conformance run.
+  TellGap's representation of the change. It agrees with the Collector on the
+  same records ([docs/conformance.md](conformance.md)), but the recording would
+  be stronger with a real `otelcol` configuration being edited.
 - **The cases run live on the real workload.** They have been run
   ([docs/real-data-slice.md](real-data-slice.md)) and the reports are committed,
   but the capture files are not in the repository, so a recording would need them

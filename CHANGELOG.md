@@ -5,7 +5,7 @@ All notable changes to this project are documented here. The format follows
 [SemVer](https://semver.org/). Milestones end on evidence, not on dates, so
 entries say what became true rather than when it was due.
 
-## [Unreleased]
+## [0.1.0] - 2026-12-19
 
 ### Added
 
@@ -44,6 +44,19 @@ entries say what became true rather than when it was due.
 - The action checked the base commit out into the runner's temp directory,
   which `actions/checkout` refuses. Found by the action's first run on GitHub;
   it now uses `.tellgap-base/` inside the workspace.
+- The toy generator produced one trace with an all-zero trace id, which OTLP
+  prints as absent; the Collector emitted its spans with no trace id and
+  TellGap's reader accepted them. Found by the conformance run. The reader now
+  rejects an all-zero trace or span id and treats an all-zero parent as a root.
+- Attribute conditions match rendered text, so on a value that was not a string
+  TellGap reports a drop the Collector does not make. Also found by the
+  conformance run. The result now carries a `conformance` note whenever a rule
+  touches such a value.
+
+- Conformance run against the pinned Collector (`conformance/`, `docs/conformance.md`):
+  the same records through TellGap and through `opentelemetry-collector-contrib`
+  0.167.0, compared record by record. 21 of 21 runs agree, 87,339 records,
+  including 28,733 recorded Demo spans. It runs in CI.
 
 ### Exercised
 
@@ -59,6 +72,7 @@ entries say what became true rather than when it was due.
 
 ### Not yet
 
-- Conformance against a pinned OpenTelemetry Collector. The v0.1.0 acceptance
-  criteria are otherwise met, so the version stays `0.1.0.dev0`.
 - The research track.
+- A typed comparison for attribute values, which would close the one known gap
+  in conformance.
+- The demonstration recording.

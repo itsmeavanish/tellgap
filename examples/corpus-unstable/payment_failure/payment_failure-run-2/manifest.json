@@ -30,7 +30,7 @@
   "capture": {
     "format": "otlp_json",
     "path": "spans.json",
-    "sha256": "90e5b11a3ba3127e9117788377f3458fb306a95d7a2c5c4843dae1552d5bd870"
+    "sha256": "e7d54e8a2e03f5fe155b120426940cecb4d37b5ca9ff179b0018f37bf448257d"
   },
   "quality": {
     "expected_operations": 3,

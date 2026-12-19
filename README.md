@@ -133,14 +133,14 @@ whenever a pull request touches the examples.
 | The examples show what the docs say | Tests on the committed examples, which regenerate byte for byte from the generator |
 | Cost on synthetic corpora | [docs/benchmark.md](docs/benchmark.md): 25,000 traces load in 12.6 s and evaluate in 3.9 s |
 | The acceptance cases on a real workload | [docs/real-data-slice.md](docs/real-data-slice.md): real OpenTelemetry Demo spans, 3 scenarios × 5 executions × 20 checkouts. The five executions of each scenario repeat exactly; a harmless change passes, a breaking change fails with a witness, the suggested repair is the cheapest rule, an unstable corpus exits 3 |
-| **Agreement with the Collector** | **Not verified.** TellGap evaluates its own policy representation. The run that would verify it is specified in [conformance/README.md](conformance/README.md) and has not been made |
+| Agreement with the Collector | [docs/conformance.md](docs/conformance.md): the same records through TellGap and through the pinned Collector 0.167.0. 21 of 21 runs agree, 87,339 records compared, including 28,733 recorded Demo spans. Outside the verified subset: attribute conditions on values that are not strings |
 | The GitHub Action on GitHub | [Pull request #1](https://github.com/itsmeavanish/tellgap/pull/1): the check rejected a breaking change with a witness ([run](https://github.com/itsmeavanish/tellgap/actions/runs/50382563562)) and passed after the suggested restoration ([run](https://github.com/itsmeavanish/tellgap/actions/runs/50383015289)) |
 | CI on Linux, Python 3.12 and 3.13 | Green on the same pull request. The first run on GitHub found a Windows-only path check and a checkout path the action could not use; both are fixed |
 | **The research track** | **Not implemented.** Estimand and pre-registration are recorded in [docs/decisions/0007](docs/decisions/0007-research-estimand.md) and [experiments/](experiments/) |
 
-Against the v0.1.0 acceptance criteria, one is still open: conformance with the
-Collector has not been run. Everything else a reader should know before relying
-on TellGap is in [docs/limitations.md](docs/limitations.md).
+The v0.1.0 acceptance criteria in `docs/design.md` section 22 are met, each with
+the reading stated where it needed one. Everything a reader should know before
+relying on TellGap is in [docs/limitations.md](docs/limitations.md).
 
 ## Repository
 
@@ -151,9 +151,9 @@ on TellGap is in [docs/limitations.md](docs/limitations.md).
 | `examples/` | The toy corpus and policies shown above |
 | `tests/` | Tests, including property tests against a brute-force oracle |
 | `benchmarks/` | Measured figures, reproducible |
-| `docs/` | [Contracts](docs/contracts.md), [limitations](docs/limitations.md), [benchmark](docs/benchmark.md), [real-data slice](docs/real-data-slice.md), [demo storyboard](docs/demo.md), [decision records](docs/decisions/) |
+| `docs/` | [Contracts](docs/contracts.md), [limitations](docs/limitations.md), [benchmark](docs/benchmark.md), [real-data slice](docs/real-data-slice.md), [conformance](docs/conformance.md), [demo storyboard](docs/demo.md), [decision records](docs/decisions/) |
 | `experiments/` | The research track (estimand and pre-registration, no code yet) and the scripts that built and ran the real-data slice |
-| `conformance/` | The planned run against a pinned Collector: what would be compared and why it has not been made |
+| `conformance/` | The run against a pinned Collector: the translation, the cases, the runner |
 | `reference/` | The original prototype, unchanged, kept as the reference mode |
 
 ## Development

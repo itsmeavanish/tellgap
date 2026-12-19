@@ -57,8 +57,10 @@ down is a capture. A `manifest.yaml` works when PyYAML is installed.
 | `quality.capture_complete` | yes | False marks the capture incomplete: a fact, not an error |
 | `sensitivity.classification` | yes | `synthetic`, `public` or `confidential` |
 
-Unknown fields are errors. One failure class cannot mix roles or symptoms across
-its scenarios. A digest mismatch, an unreadable file or a malformed manifest is
+Unknown fields are errors. A span with a missing or all-zero trace or span id is
+an input error: OTLP prints an all-zero id as absent, and it identifies nothing.
+An all-zero parent id means a root. One failure class cannot mix roles or
+symptoms across its scenarios. A digest mismatch, an unreadable file or a malformed manifest is
 exit 2 before anything is compared.
 
 ### Analysis configuration
@@ -116,6 +118,10 @@ Identity and timing fields never become evidence.
   on its input span alone.
 - `when` matches on `service`, `name`, `kind`, `status` (a value or a list, any
   of which matches) and on `attributes` (all must be equal).
+- An attribute condition compares the value's rendered text. A value that was
+  not a string in the record matches too, where a Collector condition with a
+  string literal would not. The result carries a `conformance` note whenever
+  that happens.
 - Unknown fields and unknown kinds are errors.
 - A rule's identity is its meaning (kind, `when`, `attribute`, `replacement`),
   not its `id`. Renaming a rule changes nothing; reordering can.
@@ -224,6 +230,7 @@ with `--json`, Markdown with `--markdown`, and the Markdown appended to
 | `comparisons[]` | One per pair: classes, type, blocking, verdict, apart flags, witnesses, collision fraction, separating vectors |
 | `repair` | Label and its meaning, units with single cost, restored rules, cost, alternatives, search statistics, `baseline_rules_intact`, `restoring_all_units` |
 | `verification` | With `--verify-with`: the separate corpus, its digests, both exit codes, a summary |
+| `conformance` | Only when a rule's attribute condition touches a value that was not a string: the rules, the attributes, how many spans, and what it means |
 
 With `--redact`, every evidence key becomes `key-N` in order of first appearance
 and `redacted: true` is set. Verdicts do not change.

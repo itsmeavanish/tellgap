@@ -156,3 +156,14 @@ def test_policy_is_a_plain_immutable_sequence():
     rules = policy(DROP).rules
     assert isinstance(rules, tuple) and all(isinstance(r.id, str) for r in rules)
     assert Policy(rules).by_id() == {"d": rules[0]}
+
+
+def test_masking_turns_a_typed_value_into_a_string():
+    from tellgap.model import Span
+
+    span = Span("t", "1" * 16, "", "payment", "charge", "INTERNAL", "OK", (("attempt", "1"),), typed=("attempt",))
+    (masked,) = apply(policy(MASK), [span])
+    assert masked.attribute("token") == "***" and masked.typed == ("attempt",)
+    rule = {"id": "m", "kind": "mask_attribute", "when": {}, "attribute": "attempt", "replacement": "x"}
+    (masked,) = apply(policy(rule), [span])
+    assert masked.typed == () and masked.attribute("attempt") == "x"

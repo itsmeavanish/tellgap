@@ -7,4 +7,4 @@ classes that becomes indistinguishable under the change.
 A pass means no collision on the evaluated corpus. A fail is a witness.
 """
 
-__version__ = "0.1.0.dev0"
+__version__ = "0.1.0"

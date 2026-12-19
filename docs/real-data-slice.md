@@ -77,8 +77,9 @@ intended behaviour.
   traffic, with user ids made up by the probe. That is a judgement, recorded in
   every manifest.
 - **Policies were applied offline.** No retention policy was active during
-  capture. What TellGap evaluated is its own representation of the change, not
-  the Collector's behaviour (see `conformance/README.md`).
+  capture. TellGap evaluated its own representation of the change; the same
+  three policies were then run through the pinned Collector on the same spans
+  and produced identical output ([docs/conformance.md](conformance.md)).
 
 ## Against the v0.1.0 acceptance criteria
 
@@ -89,13 +90,14 @@ From `docs/design.md` section 22.
 | The five cases on the real workload | **Met**, with the reading above: four shown, and "existing ambiguity" shown as its absence |
 | Every gated scenario repeats identically over 5 executions in both views | **Met** for this workload, in steady state |
 | Capture completeness at least 90% against the oracle | **Met**: 100% |
-| Conformance passes for every V1 construct | **Not met.** Not run |
+| Conformance passes for every V1 construct | **Met** ([docs/conformance.md](conformance.md)): every case of the verified subset agrees with the pinned Collector, on toy records and on the Demo spans |
 | Exit-code contract tests, including precedence | **Met** |
 | Repeated runs give identical output digests | **Met** |
 | Benchmark report published with measured figures | **Met** |
 | Blind pilot and distributional blocking | Not required |
 
-One criterion is open, so the version stays `0.1.0.dev0`.
+The reading of "existing ambiguity" as its absence is the one judgement in
+that table.
 
 ## Limits of this evidence
 

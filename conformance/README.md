@@ -1,57 +1,46 @@
-# Conformance (planned, not implemented)
+# Conformance with the Collector
 
-TellGap evaluates its own policy representation. Whether that agrees with what
-the OpenTelemetry Collector does to the same spans is a separate claim, and it
-has not been tested. This file records the run that would test it, so that
-nobody mistakes TellGap's own evaluation for the Collector's behaviour.
+TellGap evaluates its own representation of a telemetry change. This directory
+holds the run that checks whether the Collector, given the same records and a
+configuration translated from the same policy, produces the same output record
+by record.
 
-## What would be compared
+The result of the run made on 2026-12-19 is in
+[`docs/conformance.md`](../docs/conformance.md), with the raw report in
+[`docs/conformance/`](../docs/conformance/).
 
-For every construct in the policy representation, the same input records go
-through two paths:
-
-1. **TellGap**: `tellgap.policy.apply` on the records.
-2. **The Collector**, pinned to one version, configured from the same policy.
-
-The outputs are compared record by record: the same spans kept, the same
-attributes removed, the same values masked. One difference is a failure.
-
-| Policy construct | Collector counterpart | Cases |
-| --- | --- | --- |
-| `drop_spans` by `service`, `name`, `kind`, `status` | `filter` processor on `traces.span` | each field alone, lists, several fields together |
-| `drop_spans` by `attributes` | `filter` processor with an attribute condition | equal value, different value, attribute absent |
-| `drop_attribute` | `transform` processor, `delete_key(attributes, "k")` with a `where` clause | matching and non-matching spans |
-| `drop_attribute` with a `when` | as above | the `when` reads the attribute it deletes; the `when` reads another one |
-| `mask_attribute` | `transform` processor, `set(attributes["k"], "***")` with a `where` clause | as above |
-| Rule order | processor order | a rule that reads an attribute an earlier rule rewrites |
-
-## The three filter-processor error modes
-
-Each case is also run with the filter processor's `error_mode` set to each of
-its values, because they behave differently and each was got wrong once in
-review:
-
-| `error_mode` | What the Collector does when a condition errors |
+| File | Purpose |
 | --- | --- |
-| `ignore` | Logs and continues with the next condition. It does **not** drop the record |
-| `silent` | Continues silently |
-| `propagate` | Returns the error up the pipeline, and the payload is dropped |
+| `translate.py` | Policy to Collector configuration: one processor per rule, in order |
+| `cases.py` | The cases: records, policies, and the probes that are not part of the verified subset |
+| `run.py` | Starts the pinned Collector and a sink, replays the records, compares, reports |
 
-TellGap's evaluation has no error mode: its conditions cannot error on a
-missing field. Conformance therefore holds only for policies whose conditions
-are total, and the run must say so for each case.
+## Running it
 
-## How it would run
+Needs Docker and nothing beyond the Python standard library. On this machine
+Docker lives inside WSL, and `MSYS_NO_PATHCONV=1` keeps Git Bash from rewriting
+the paths:
 
-- The Collector runs from its pinned image, in the same Docker environment as
-  the reference workload, with a configuration generated from the policy.
-- Records are written as OTLP/JSON lines, read back the same way.
-- The report is record by record, with the version and digest of the Collector
-  image and of the configuration.
+```bash
+wsl -d Ubuntu -- python3 -I /mnt/c/Users/7CIN/Desktop/Tracegap/conformance/run.py --out /tmp/tellgap-conformance
+wsl -d Ubuntu -- python3 -I .../conformance/run.py --out /tmp/tellgap-conformance --demo-slice <capture directory>
+```
 
-## Why it is not here yet
+`--demo-slice` adds the three real-data policies run on the recorded
+OpenTelemetry Demo spans. `--only a,b` runs named cases. The exit code is 0 only
+if every case of the verified subset agrees.
 
-The Docker environment needed is in use by the reference-workload capture, and
-a harness that has never run would be a claim without evidence. Until this run
-exists, "what TellGap says" and "what the Collector does" are unverified
-(`docs/limitations.md`).
+## Reading the output
+
+- `report.md` and `report.json`: one row per case and error mode.
+- `<case>.<mode>.collector.yml`: the configuration the Collector ran.
+- `<case>.<mode>.collector.log`: what it logged.
+- `<case>.<mode>.bodies.jsonl`: what it exported, as received.
+
+## Rules for changing this
+
+- A case joins the verified subset only by agreeing. A probe records a difference;
+  it never becomes a dependency.
+- When a run disagrees, the first question is whether the translation expresses
+  the policy. The second is whether TellGap is wrong. Both are findings.
+- The pinned image moves only together with a new full run.

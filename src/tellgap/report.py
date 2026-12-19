@@ -97,6 +97,14 @@ def to_text(result: dict[str, Any]) -> str:
             f"candidate: +{len(change['added'])} rules, -{len(change['removed'])} rules, "
             f"baseline rules {'intact' if change['baseline_rules_intact'] else 'moved or removed'}"
         )
+    if result.get("conformance"):
+        notes = result["conformance"]["notes"]
+        total = sum(note["spans_with_non_string_value"] for note in notes)
+        lines.append(
+            f"note: {total} span(s) carry a non-string value for an attribute a rule matches on "
+            f"({', '.join(sorted({note['attribute'] for note in notes}))}); a Collector condition with a "
+            "string literal would not match them. See conformance in the JSON result."
+        )
     screen = result["screen"]
     views = list(screen)
     lines.append("screen: " + " · ".join(f"{view}: {_scenario_line(screen[view])}" for view in views))
@@ -183,6 +191,14 @@ def to_markdown(result: dict[str, Any]) -> str:
         )
     lines.append("")
     lines.append("Screen: " + "; ".join(f"**{view}** {_scenario_line(result['screen'][view])}" for view in views) + ".")
+    if result.get("conformance"):
+        lines.append("")
+        lines.append(f"**Conformance note.** {result['conformance']['statement']}")
+        for note in result["conformance"]["notes"]:
+            lines.append(
+                f"- `{note['rule']}` in the {note['policy']} policy matches on `{note['attribute']}`, "
+                f"which {note['spans_with_non_string_value']} span(s) carry as a non-string value"
+            )
     lines.append("")
     shown = [c for c in result["comparisons"] if c.get("witnesses")]
     if shown:

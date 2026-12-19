@@ -70,6 +70,8 @@ def test_unknown_status_and_kind_are_errors():
 def test_span_without_ids_is_an_error():
     with pytest.raises(IngestError, match="traceId"):
         parse_export(export(raw(traceId="")))
+    with pytest.raises(IngestError, match="traceId"):
+        parse_export(export(raw(spanId="")))
 
 
 def test_service_defaults_to_unknown_and_attributes_are_sorted():
@@ -126,3 +128,23 @@ def test_span_attribute_lookup_and_replacement():
     assert replaced.attributes == (("a", "2"), ("z", "1"))
     assert replaced.name == "b" and replaced.span_id == span.span_id
     assert isinstance(replaced, Span)
+
+
+@pytest.mark.parametrize("field", ["traceId", "spanId"])
+def test_an_all_zero_id_is_rejected_as_the_collector_treats_it_as_absent(field):
+    # OTLP prints an all-zero id as absent; the Collector emitted such a span with no trace id.
+    with pytest.raises(IngestError, match="usable traceId or spanId"):
+        parse_export(export(raw(**{field: "0" * 32})))
+    with pytest.raises(IngestError, match="usable traceId or spanId"):
+        parse_export(export(raw(**{field: "00000000000000000000000000000000"})))
+    (span,) = parse_export(export(raw(parentSpanId="0" * 16)))
+    assert span.parent_span_id == ""  # an all-zero parent is a root
+
+
+def test_non_string_attribute_values_are_remembered():
+    (span,) = parse_export(
+        export(raw(attributes=[{"key": "a", "value": {"stringValue": "x"}}, {"key": "b", "value": {"intValue": 2}}]))
+    )
+    assert span.typed == ("b",) and dict(span.attributes) == {"a": "x", "b": "2"}
+    assert span.replace_attributes([("c", "1")]).typed == ("b",)
+    assert span.replace_attributes([("c", "1")], typed=[]).typed == ()

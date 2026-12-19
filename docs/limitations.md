@@ -48,13 +48,22 @@ Sampling, batching, and instrumentation changes in application code are not
 represented unless they can be expressed as those rules. A change outside the
 representation is simply not checked, and TellGap does not know it happened.
 
-## Offline evaluation is not the Collector
+## Offline evaluation agrees with one Collector, under one translation
 
-TellGap evaluates its own representation of the change. Whether that agrees with
-what the OpenTelemetry Collector does to the same spans is a separate claim. The
-plan is a record-by-record conformance run against a pinned Collector,
-including the filter processor's three error modes. **That run has not been
-made**, so "what TellGap says" and "what the Collector does" is unverified.
+TellGap evaluates its own representation of the change. A record-by-record run
+against the pinned Collector 0.167.0 agrees on every case of the verified
+subset, on toy records and on the recorded Demo spans
+([docs/conformance.md](conformance.md)). That is a bounded claim:
+
+- It covers the translation in `conformance/translate.py`, with only `batch` in
+  the pipeline. A real Collector has other processors.
+- It covers attribute conditions on **string values only**. For a value that was
+  not a string, TellGap matches on rendered text and the Collector does not.
+  TellGap then reports a drop the Collector does not make, which can add a
+  collision and cannot hide one. TellGap says so in the result whenever a rule
+  touches such a value.
+- TellGap reads the policy, not a team's Collector configuration. Keeping the two
+  in agreement is the team's job.
 
 ## A suggested restoration is a suggestion
 

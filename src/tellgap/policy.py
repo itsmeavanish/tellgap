@@ -159,7 +159,11 @@ def apply(policy: Policy, spans: Iterable[Span]) -> list[Span]:
             attributes = [(k, v) for k, v in span.attributes if k != rule.attribute]
             if rule.kind == "mask_attribute":
                 attributes.append((rule.attribute, rule.replacement))
-            kept.append(span.replace_attributes(attributes))
+            if rule.kind == "mask_attribute":
+                # The replacement is a string, so the attribute is no longer a typed value.
+                kept.append(span.replace_attributes(attributes, [key for key in span.typed if key != rule.attribute]))
+            else:
+                kept.append(span.replace_attributes(attributes))
         out = kept
     return out
 
@@ -190,7 +194,11 @@ def apply_counted(policy: Policy, spans: Iterable[Span]) -> tuple[list[Span], in
                 attributes.append((rule.attribute, rule.replacement))
             if sorted(attributes) != list(span.attributes):
                 edits += 1
-            kept.append(span.replace_attributes(attributes))
+            if rule.kind == "mask_attribute":
+                # The replacement is a string, so the attribute is no longer a typed value.
+                kept.append(span.replace_attributes(attributes, [key for key in span.typed if key != rule.attribute]))
+            else:
+                kept.append(span.replace_attributes(attributes))
         out = kept
     return out, edits
 

@@ -1,6 +1,6 @@
 # TellGap design
 
-Status: agreed in a design review and confirmed by the project owner on 2026-12-19. This document is the record of that review and is kept as agreed. The deterministic gate it describes is implemented; what is verified and what is not is listed in the README and in `docs/limitations.md`. The research track and the conformance run against the Collector are not implemented. One assumption in section 10 was corrected during implementation: a restoration's feasibility is not monotone (`docs/decisions/0013-restoration-not-monotone.md`). Development is quality-driven: milestones end on evidence, not on dates.
+Status: agreed in a design review and confirmed by the project owner on 2026-12-19. This document is the record of that review and is kept as agreed. The deterministic gate it describes is implemented; what is verified and what is not is listed in the README and in `docs/limitations.md`. The research track is not implemented. The conformance run against the Collector has been made (`docs/conformance.md`). One assumption in section 10 was corrected during implementation: a restoration's feasibility is not monotone (`docs/decisions/0013-restoration-not-monotone.md`). Development is quality-driven: milestones end on evidence, not on dates.
 
 Legend: **F** verified fact · **D** decision · **A** assumption · **X** experiment
 

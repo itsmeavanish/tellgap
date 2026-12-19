@@ -47,6 +47,16 @@ def _attributes(items: Any) -> tuple[tuple[str, str], ...]:
     return tuple(sorted(out))
 
 
+def _typed(items: Any) -> tuple[str, ...]:
+    """Keys of attributes whose value is not a string in the record."""
+    out = []
+    for item in items or []:
+        value = item.get("value") if isinstance(item, Mapping) else None
+        if not isinstance(value, Mapping) or "stringValue" not in value:
+            out.append(str(item.get("key")))
+    return tuple(sorted(set(out)))
+
+
 def _status(code: Any) -> str:
     if code in (None, ""):
         return "UNSET"
@@ -70,18 +80,30 @@ def _kind(kind: Any) -> str:
     return text[len("SPAN_KIND_") :] if text.startswith("SPAN_KIND_") else text
 
 
+def _is_zero(identifier: str) -> bool:
+    return set(identifier.lower()) == {"0"}
+
+
+def _parent(value: Any) -> str:
+    """An absent or all-zero parent id means a root."""
+    text = str(value or "")
+    return "" if _is_zero(text) else text
+
+
 def _span(raw: Any, service: str, source: str) -> Span:
     if not isinstance(raw, Mapping):
         raise IngestError(f"{source}: span is not an object")
-    trace_id, span_id = raw.get("traceId"), raw.get("spanId")
-    if not trace_id or not span_id:
-        raise IngestError(f"{source}: span without traceId or spanId")
+    trace_id, span_id = str(raw.get("traceId") or ""), str(raw.get("spanId") or "")
+    # OTLP prints an all-zero id as absent. Such an id identifies nothing: every
+    # span with one would be grouped into a single trace.
+    if not trace_id or not span_id or _is_zero(trace_id) or _is_zero(span_id):
+        raise IngestError(f"{source}: span without a usable traceId or spanId ({trace_id!r}, {span_id!r})")
     status = raw.get("status") or {}
     code = status.get("code") if isinstance(status, Mapping) else None
     return Span(
         trace_id=str(trace_id),
         span_id=str(span_id),
-        parent_span_id=str(raw.get("parentSpanId") or ""),
+        parent_span_id=_parent(raw.get("parentSpanId")),
         service=service,
         name=str(raw.get("name") or ""),
         kind=_kind(raw.get("kind")),
@@ -89,6 +111,7 @@ def _span(raw: Any, service: str, source: str) -> Span:
         attributes=_attributes(raw.get("attributes")),
         start_time=str(raw.get("startTimeUnixNano") or ""),
         end_time=str(raw.get("endTimeUnixNano") or ""),
+        typed=_typed(raw.get("attributes")),
     )
 
 

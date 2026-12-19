@@ -34,6 +34,10 @@ class Span:
     attributes: tuple[tuple[str, str], ...] = ()
     start_time: str = ""
     end_time: str = ""
+    #: Attributes whose recorded value was not a string. Values are rendered as
+    #: text; these are the ones a Collector condition with a string literal
+    #: would not match.
+    typed: tuple[str, ...] = ()
 
     def attribute(self, key: str) -> str | None:
         for name, value in self.attributes:
@@ -41,7 +45,7 @@ class Span:
                 return value
         return None
 
-    def replace_attributes(self, attributes: Iterable[tuple[str, str]]) -> "Span":
+    def replace_attributes(self, attributes: Iterable[tuple[str, str]], typed: Iterable[str] | None = None) -> "Span":
         return Span(
             self.trace_id,
             self.span_id,
@@ -53,4 +57,5 @@ class Span:
             tuple(sorted(attributes)),
             self.start_time,
             self.end_time,
+            self.typed if typed is None else tuple(sorted(set(typed))),
         )

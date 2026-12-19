@@ -85,6 +85,31 @@ def verify(built: Corpus, analysis: Analysis, baseline: Policy, candidate: Polic
     }
 
 
+def conformance_notes(engine: Engine, label: str, policy: Policy) -> list[dict[str, Any]]:
+    """Attribute conditions that touch a value which was not a string in the record.
+
+    TellGap matches attribute values by their rendered text. The Collector
+    compares typed values, so a condition written with a string literal does not
+    match there. TellGap can then report a drop the Collector does not make:
+    an extra collision, never a hidden one.
+    """
+    notes = []
+    for rule in policy.rules:
+        for key in rule.when.get("attributes", {}):
+            count = sum(
+                1
+                for observations in engine.observations.values()
+                for obs in observations
+                for span in obs.spans
+                if key in span.typed
+            )
+            if count:
+                notes.append(
+                    {"policy": label, "rule": rule.id, "attribute": key, "spans_with_non_string_value": count}
+                )
+    return notes
+
+
 def evaluate(
     mode: str,
     corpus: Corpus,
@@ -125,6 +150,16 @@ def evaluate(
         },
         **evaluation,
     }
+    notes = conformance_notes(engine, "baseline", baseline) + conformance_notes(engine, label, candidate)
+    if notes:
+        result["conformance"] = {
+            "notes": notes,
+            "statement": (
+                "Attribute conditions compare rendered text. A Collector condition written with a string "
+                "literal does not match a value that was not a string. TellGap does, which can add a "
+                "collision; it cannot hide one."
+            ),
+        }
     if mode == "check" and exit_code == EXIT_REGRESSION and repair:
         search = Repairer(engine, baseline, candidate, cost_mode, max_units, max_evaluations)
         result["repair"] = search.run()

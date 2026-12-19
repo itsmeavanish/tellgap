@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tellgap"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "A test for your telemetry: fails when a change would make two recorded failures impossible to tell apart."
 readme = "README.md"
 license = "Apache-2.0"

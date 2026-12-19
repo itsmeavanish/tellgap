@@ -1,0 +1,28 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+exporters:
+  otlphttp/sink:
+    endpoint: http://host.docker.internal:14318
+    encoding: json
+    retry_on_failure:
+      enabled: false
+    sending_queue:
+      enabled: false
+processors:
+  batch:
+    timeout: 200ms
+    send_batch_size: 1024
+  filter/r0:
+    error_mode: ignore
+    traces:
+      span:
+        - 'resource.attributes["service.name"] == "payment" and name == "provider-call" and kind == SPAN_KIND_CLIENT and status.code == STATUS_CODE_ERROR'
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch, filter/r0]
+      exporters: [otlphttp/sink]

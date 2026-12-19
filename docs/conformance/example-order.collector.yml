@@ -1,0 +1,34 @@
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+exporters:
+  otlphttp/sink:
+    endpoint: http://host.docker.internal:14318
+    encoding: json
+    retry_on_failure:
+      enabled: false
+    sending_queue:
+      enabled: false
+processors:
+  batch:
+    timeout: 200ms
+    send_batch_size: 1024
+  transform/r0:
+    error_mode: ignore
+    trace_statements:
+      - context: span
+        statements:
+          - 'set(attributes["token"], "***") where name == "call"'
+  filter/r1:
+    error_mode: ignore
+    traces:
+      span:
+        - 'attributes["token"] == "***"'
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch, transform/r0, filter/r1]
+      exporters: [otlphttp/sink]

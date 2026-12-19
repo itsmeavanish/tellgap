@@ -114,7 +114,8 @@ POLICIES = {
 def checkout_trace(scenario: str, ordinal: int, execution: int = 0, retries: int = 3) -> dict[str, Any]:
     """One checkout as an OTLP/JSON export. ``ordinal`` varies a span no comparison depends on."""
     fault = scenario != "healthy"
-    trace_id = f"{SCENARIOS.index(scenario):02x}{execution:02x}{ordinal:02x}".ljust(32, "0")
+    # The scenario number starts at 1: an all-zero trace id is invalid in OTLP.
+    trace_id = f"{SCENARIOS.index(scenario) + 1:02x}{execution:02x}{ordinal:02x}".ljust(32, "0")
     spans: dict[str, list[dict[str, Any]]] = {}
     ids = itertools.count(1)
     clock = itertools.count(1_000_000_000_000_000_000, 5_000_000)

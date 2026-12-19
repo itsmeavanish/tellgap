@@ -300,7 +300,7 @@ def main(argv=None) -> int:
     parser.add_argument("--only", default="", help="comma-separated case ids")
     parser.add_argument("--demo-slice", type=Path, help="also run the real-data policies on this capture set")
     args = parser.parse_args(argv)
-    out = args.out
+    out = args.out.resolve()  # Docker needs an absolute path to mount the configuration from
     out.mkdir(parents=True, exist_ok=True)
     try:
         if docker("image", "inspect", "--format", "{{.Id}}", args.image, check=False).returncode != 0:

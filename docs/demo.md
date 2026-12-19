@@ -2,8 +2,13 @@
 
 How to show TellGap in ninety seconds, and in six minutes. Each beat names what
 is on screen, the command, and what it must print. Everything runs on the
-committed examples; the real-workload version is pending (see
-`docs/limitations.md`).
+committed examples. The run on recorded OpenTelemetry Demo spans is in
+[`real-data-slice.md`](real-data-slice.md).
+
+To record it, `demo/ninety_seconds.py` is a teleprompter: it clears the screen,
+prints what to say for each beat, runs the command through the real `tellgap`,
+and waits for Enter. Pass `--real-corpus <directory>` to include the beat on
+recorded spans.
 
 The closing line, every time:
 

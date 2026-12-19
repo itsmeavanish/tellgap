@@ -1,7 +1,8 @@
 # Using the TellGap action
 
 `uses: ./action` in a workflow of the repository that keeps the telemetry policy.
-For other repositories, reference the action at a release tag or commit.
+From another repository, reference the action at a release tag:
+`uses: itsmeavanish/tellgap/action@v0.1.0`.
 
 ```yaml
 name: Telemetry check

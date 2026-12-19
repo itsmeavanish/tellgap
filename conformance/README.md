@@ -17,14 +17,17 @@ The result of the run made on 2026-12-19 is in
 
 ## Running it
 
-Needs Docker and nothing beyond the Python standard library. On this machine
-Docker lives inside WSL, and `MSYS_NO_PATHCONV=1` keeps Git Bash from rewriting
-the paths:
+Needs Docker and nothing beyond the Python standard library. It also runs as a
+job of the project's own CI (`.github/workflows/ci.yml`). To run it by hand:
 
 ```bash
-wsl -d Ubuntu -- python3 -I /mnt/c/Users/7CIN/Desktop/Tracegap/conformance/run.py --out /tmp/tellgap-conformance
-wsl -d Ubuntu -- python3 -I .../conformance/run.py --out /tmp/tellgap-conformance --demo-slice <capture directory>
+python3 -I conformance/run.py --out /tmp/tellgap-conformance
+python3 -I conformance/run.py --out /tmp/tellgap-conformance --demo-slice <capture directory>
 ```
+
+On a machine where Docker lives inside WSL, call it through `wsl -d <distro> --`,
+giving the repository's path as WSL sees it, and set `MSYS_NO_PATHCONV=1` first
+when starting it from Git Bash, which would otherwise rewrite that path.
 
 `--demo-slice` adds the three real-data policies run on the recorded
 OpenTelemetry Demo spans. `--only a,b` runs named cases. The exit code is 0 only

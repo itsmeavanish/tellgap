@@ -30,6 +30,8 @@ entries say what became true rather than when it was due.
   redaction of evidence keys.
 - A GitHub Action with base-commit resolution, read-only permissions, pinned
   third-party actions, step summary, artifact and enforcement.
+- A teleprompter for the ninety-second demonstration (`demo/ninety_seconds.py`),
+  which runs each beat and says what to narrate.
 - A committed toy corpus with seven example policies; a benchmark script with
   measured figures; thirteen decision records.
 
@@ -63,6 +65,10 @@ entries say what became true rather than when it was due.
 - The action ran on GitHub on [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1):
   a breaking telemetry change failed the job with a witness; the suggested
   restoration passed it.
+- After the repository became public, the action ran again on
+  [pull request #2](https://github.com/itsmeavanish/tellgap/pull/2) with no
+  policy change: it passed, and the report it uploaded has every evidence key
+  redacted.
 - The acceptance cases ran on real OpenTelemetry Demo spans
   ([docs/real-data-slice.md](docs/real-data-slice.md)): 300 of 300 checkouts
   captured, five identical executions per scenario in steady state, a harmless

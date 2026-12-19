@@ -101,7 +101,7 @@ The distributional analysis (overlap estimators, heterogeneity screen,
 bootstrap, Holm correction, calibration) exists as decisions and a
 pre-registration, not code. Nothing in the gate depends on it.
 
-## The GitHub Action has run once, on this repository
+## The GitHub Action has run only on this repository
 
 The action ran end to end on [pull request #1](https://github.com/itsmeavanish/tellgap/pull/1):
 it rejected a breaking telemetry change with a witness
@@ -111,9 +111,14 @@ passed after the suggested restoration
 first run also showed that `actions/checkout` refuses a path outside the
 workspace, which no local test could.
 
-Not yet exercised on GitHub: a public repository, where evidence keys are
-redacted automatically (tested locally only); `base-sha` on events other than
-`pull_request`; `verify-with`; and any repository other than this one.
+Once the repository was public, [pull request #2](https://github.com/itsmeavanish/tellgap/pull/2)
+ran it with no policy change, and it passed
+([run](https://github.com/itsmeavanish/tellgap/actions/runs/50503432501)). The
+report it uploaded has `redacted: true` and no evidence key in clear: the first
+run of the automatic redaction on GitHub, rather than in a local test.
+
+Not yet exercised on GitHub: `base-sha` on events other than `pull_request`;
+`verify-with`; and any repository other than this one.
 
 ## Names
 

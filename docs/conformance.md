@@ -29,6 +29,9 @@ compared, no difference in which spans survive and none in their attributes.**
 | Identity pipeline (no rules) | 1 | agrees: the Collector changed nothing |
 | The three real-data policies on the recorded Demo spans: no rules, drop `payment`, drop `payment` and `frontend` and `frontend-proxy` | 3 | all agree |
 
+The toy-record half of this run is a CI job. It passed on GitHub's own runner on
+2026-12-19, with the same probes showing the same behaviour.
+
 ## The translation
 
 `conformance/translate.py` writes one Collector processor per rule, in order:

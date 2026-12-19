@@ -118,7 +118,9 @@ The action takes the baseline from the base commit's exact SHA, runs read-only,
 writes the Markdown summary to the job, uploads the JSON report and applies
 enforcement: exit 1 and 2 fail the job, exit 3 warns by default and fails with
 `on-insufficient: fail`. Evidence keys are redacted automatically unless the
-repository is private. See [action/README.md](action/README.md).
+repository is private. From another repository,
+`uses: itsmeavanish/tellgap/action@v0.1.0`. See
+[action/README.md](action/README.md).
 
 This repository runs its own action on `examples/policies/collector.json`
 whenever a pull request touches the examples.

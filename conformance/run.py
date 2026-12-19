@@ -41,7 +41,11 @@ from tellgap.ingest import parse_export  # noqa: E402
 from tellgap.model import Span  # noqa: E402
 from tellgap.policy import apply, load_policy  # noqa: E402
 
-IMAGE = "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0"
+#: Pinned by digest, not only by tag: a tag can be moved.
+IMAGE = (
+    "ghcr.io/open-telemetry/opentelemetry-collector-releases/opentelemetry-collector-contrib:0.167.0"
+    "@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0"
+)
 CONTAINER = "tellgap-conformance"
 COLLECTOR_PORT = 14317
 SINK_PORT = 14318
@@ -299,9 +303,11 @@ def main(argv=None) -> int:
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     try:
+        if docker("image", "inspect", "--format", "{{.Id}}", args.image, check=False).returncode != 0:
+            docker("pull", args.image)
         image_id = docker("image", "inspect", "--format", "{{.Id}}", args.image).stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        print(f"the Collector image is not available here: {args.image}", file=sys.stderr)
+    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+        print(f"the Collector image could not be obtained: {args.image} ({exc})", file=sys.stderr)
         return 2
     gateway = docker("network", "inspect", "bridge", "--format", "{{(index .IPAM.Config 0).Gateway}}").stdout.strip()
     server = ThreadingHTTPServer((gateway, SINK_PORT), Sink)
